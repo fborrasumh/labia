@@ -4,6 +4,8 @@ Clasificación labial multiaxial con medición sobre foto. Aplicación web de un
 
 **Usar la app:** https://fborrasumh.github.io/labia/
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24596668.svg)](https://doi.org/10.5281/zenodo.24596668)
+
 **Idiomas:** español (por defecto), inglés, portugués; selector en la barra superior (o `?lang=en` / `?lang=pt` en la URL).
 
 ## Qué hace
@@ -65,7 +67,7 @@ ORCID: Elena Caride Miana [0000-0002-7620-4857](https://orcid.org/0000-0002-7620
 
 ## Cómo citar
 
-Caride Miana, E. y Borrás Rocher, F. (2026). *LabIA* (v1.0.0) [Software]. (DOI en trámite)
+Caride Miana, E. y Borrás Rocher, F. (2026). *LabIA* (v1.0.0) [Software]. DOI: [10.5281/zenodo.24596668](https://doi.org/10.5281/zenodo.24596668)
 
 ## Licencia
 
