@@ -2,8 +2,8 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F2237">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; media-src blob: data:; connect-src https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://cdn.jsdelivr.net; worker-src blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Elena Caride Miana; Fernando Borrás Rocher">
-<meta name="description" content="Clasificación labial multiaxial para medicina estética: medición sobre foto (detección automática o manual con calibración), escalas publicadas, concordancia entre evaluadores y antes/después.">
-<title>LabIA · Clasificación labial multiaxial con medición sobre foto</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Lip Complexity Classification (LCC) con medición sobre foto (detección automática o manual con calibración), escalas descriptivas publicadas, orientación por grado, concordancia entre evaluadores y antes/después.">
+<title>LabIA · Complejidad labial (LCC) con medición sobre foto</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
@@ -428,6 +428,15 @@ tr.ql-act td{background:#FFF6F1}.ql-mono{font:12px var(--mono)}.ql-nowrap{white-
 .ql-disc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.ql-dcase{display:flex;gap:8px;align-items:center;border:1px solid var(--linea-2);border-radius:10px;padding:6px}.ql-dcase img{width:70px;border-radius:6px;flex:none}
 .fa-chip.ql-k-casiperfecta,.fa-chip.ql-k-sustancial{background:var(--forjado-suave);color:#0B5A4E}.fa-chip.ql-k-moderada{background:#EEF4FB;color:#1F4E7A}.fa-chip.ql-k-aceptable,.fa-chip.ql-k-leve{background:#FFF1D6;color:#7A4B00}.fa-chip.ql-k-pobre{background:var(--brasa-suave);color:var(--aviso)}
 .ql-refs{padding-left:22px;line-height:1.55;font-size:14px}.ql-refs li{margin-bottom:6px}.ql-refs a{word-break:break-all}
+/* LCC */
+.ql-lcc{border-left:5px solid var(--brasa)}.ql-lcc-h{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}.ql-lcc-det{font-weight:700;margin:6px 0 0}
+.ql-lccbadge{flex:none;min-width:96px;text-align:center;border-radius:16px;padding:10px 12px;background:var(--c);color:#fff}.ql-lccbadge b{display:block;font:800 34px/1 var(--display)}.ql-lccbadge small{display:block;font-size:12px;margin-top:4px;opacity:.95}
+.ql-eje-lcc{border-left:3px solid #E4C9BD}
+.ql-dg{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:2px 8px;font:800 13px var(--mono);color:#fff}.ql-dg-I{background:#0B6E60}.ql-dg-II{background:#8F5C00}.ql-dg-III{background:#B23A1A}
+.ql-apoyo{background:var(--papel);border-radius:10px;padding:8px 12px;margin:6px 0}.ql-apoyo ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55}
+.ql-lccg{border:1.5px solid var(--c);border-radius:14px;padding:12px 16px;margin-top:12px}.ql-lccg h4{margin:0 0 8px;color:var(--c);font-size:17px}.ql-lccg th{width:28%;text-align:left;vertical-align:top}.ql-lccg ul{margin:6px 0;padding-left:18px;font-size:14px;line-height:1.55}
+.fa-chip.ql-nv-conceptual{background:#FFF1D6;color:#7A4B00}
+@media(max-width:600px){.ql-lcc-h{flex-direction:column-reverse}.ql-lccbadge{align-self:flex-start}}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -496,8 +505,8 @@ tr.ql-act td{background:#FFF6F1}.ql-mono{font:12px var(--mono)}.ql-nowrap{white-
 <section class="screen" data-step="0">
   <div class="hero">
     <p class="eyebrow" data-i18n="hero.eyebrow">Medicina estética · Clasificación labial · Universidad Miguel Hernández de Elche</p>
-    <h1 data-i18n="hero.h1">Clasifica los labios por ejes, <em>con las medidas calculadas por código</em></h1>
-    <p class="lede" data-i18n="hero.lede">Sube una foto frontal: LabIA localiza los puntos del labio (automáticamente o a mano), calcula proporciones, comisuras y asimetrías, y te acompaña por las clasificaciones publicadas. Tú decides cada grado; la app dice qué evidencia tiene cada escala y cuánto coincides con otros evaluadores.</p>
+    <h1 data-i18n="hero.h1">Clasifica la complejidad labial con la LCC, <em>con las medidas calculadas por código</em></h1>
+    <p class="lede" data-i18n="hero.lede">Sube una foto frontal: LabIA localiza los puntos del labio, calcula proporciones, comisuras y asimetrías, y te guía por los cinco dominios de la Lip Complexity Classification (LCC) y por las escalas descriptivas publicadas. Tú decides cada grado; la app muestra la orientación de cada grado, la evidencia de cada escala y cuánto coincides con otros evaluadores.</p>
     <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="s.empezar">Nueva visita</span></button><button class="btn btn-ghost btn-big" id="btnEjemplo" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="s.ejemplo">Ver un ejemplo</span></button></div>
     <div class="ql-hubs"><button class="ql-hub" id="btnHubConc" type="button"><svg class="i"><use href="#i-users"/></svg><span><b data-i18n="q.hub.conc">Concordancia entre evaluadores</b><small data-i18n="q.hub.conc.s">Entrénate con un set de casos y mide tu kappa frente a la experta o al grupo.</small></span></button><button class="ql-hub" id="btnHubEv" type="button"><svg class="i"><use href="#i-book"/></svg><span><b data-i18n="q.hub.ev">Evidencia y seguridad</b><small data-i18n="q.hub.ev.s">Qué respalda cada escala, sus límites y la anatomía vascular del labio.</small></span></button></div>
     <p class="fa-inicio" id="inicioProj"></p>
@@ -511,7 +520,7 @@ tr.ql-act td{background:#FFF6F1}.ql-mono{font:12px var(--mono)}.ql-nowrap{white-
     <div class="jstop" style="--c:#6B4FD8"><span class="jn">1</span><div class="ji"><svg class="i"><use href="#i-upload"/></svg></div><b data-i18n="q.j1b">Foto frontal</b><span data-i18n="q.j1s">Con los labios en reposo y, si puedes, una regla junto a la cara.</span></div>
     <div class="jstop" style="--c:#E4572E"><span class="jn">2</span><div class="ji"><svg class="i"><use href="#i-target"/></svg></div><b data-i18n="q.j2b">Puntos</b><span data-i18n="q.j2s">Detección automática en tu navegador o a mano; tú revisas cada punto.</span></div>
     <div class="jstop" style="--c:#1F6FB2"><span class="jn">3</span><div class="ji"><svg class="i"><use href="#i-scale"/></svg></div><b data-i18n="q.j3b">Medidas</b><span data-i18n="q.j3s">Proporciones, comisuras y asimetrías, calculadas por código.</span></div>
-    <div class="jstop" style="--c:#C98200"><span class="jn">4</span><div class="ji"><svg class="i"><use href="#i-grid"/></svg></div><b data-i18n="q.j4b">Clasificación</b><span data-i18n="q.j4s">Escalas publicadas con su evidencia; decides tú cada grado.</span></div>
+    <div class="jstop" style="--c:#C98200"><span class="jn">4</span><div class="ji"><svg class="i"><use href="#i-grid"/></svg></div><b data-i18n="q.j4b">Clasificación</b><span data-i18n="q.j4s">LCC y escalas publicadas con su evidencia; decides tú cada grado.</span></div>
     <div class="jstop" style="--c:#0E8C7A"><span class="jn">5</span><div class="ji"><svg class="i"><use href="#i-doc"/></svg></div><b data-i18n="q.j5b">Informe</b><span data-i18n="q.j5s">Ficha, antes y después, seguridad vascular y descargas.</span></div>
   </div>
   <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
@@ -589,8 +598,10 @@ tr.ql-act td{background:#FFF6F1}.ql-mono{font:12px var(--mono)}.ql-nowrap{white-
 
 <!-- 4 · CLASIFICACIÓN -->
 <section class="screen" data-step="4">
-  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-grid"/></svg></div><div><p class="sh-step" data-i18n="q.paso4">Paso 4 de 5</p><h2 data-i18n="q.clas.t">Clasificación por ejes</h2><p class="sh-lede" data-i18n="q.clas.lede">Elige un grado en cada eje. Cada escala indica su evidencia; las marcadas «calculada» traen una propuesta del código que puedes aceptar o corregir.</p></div></header>
+  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-grid"/></svg></div><div><p class="sh-step" data-i18n="q.paso4">Paso 4 de 5</p><h2 data-i18n="q.clas.t">Clasificación por ejes</h2><p class="sh-lede" data-i18n="q.clas.lede">Empieza por los cinco dominios de la LCC: el grado final sale solo del dominio más complejo. Debajo, las escalas descriptivas de apoyo; las marcadas «calculada» traen una propuesta del código que puedes aceptar o corregir.</p></div></header>
   <div class="card ql-mini"><div class="ql-refimg" id="clasImg"></div><div><p class="help" style="margin-top:0" data-i18n="q.clas.foto">Recorte de la boca de esta visita, para tenerlo a la vista mientras clasificas.</p><p class="ql-code" id="clasCode"></p></div></div>
+  <div id="lccBox"></div>
+  <h2 class="sec-title" data-i18n="q.apoyo.t">Escalas descriptivas de apoyo</h2><p class="help" data-i18n="q.apoyo.lede">Describen rasgos concretos del labio y alimentan los dominios de la LCC. Cada una indica su evidencia.</p>
   <div id="ejesBox"></div>
   <div class="card"><h3 data-i18n="q.pro.t">Lo que dice el paciente (opcional)</h3>
     <div class="grid2"><div class="field"><label for="vFaceq" data-i18n="q.faceq">FACE-Q Satisfacción con los labios (0-100)</label><input type="number" id="vFaceq" min="0" max="100" step="1"></div>
@@ -610,7 +621,7 @@ tr.ql-act td{background:#FFF6F1}.ql-mono{font:12px var(--mono)}.ql-nowrap{white-
     <div class="field" id="gaisBox"><label for="vGais" data-i18n="q.gais">Mejoría estética global valorada por el clínico (GAIS)</label><select id="vGais"><option value="" data-i18n="q.gais.0">Sin valorar</option><option value="2" data-i18n="q.gais.2">Mucho mejor</option><option value="1" data-i18n="q.gais.1">Mejor</option><option value="0n" data-i18n="q.gais.n">Sin cambios</option><option value="-1" data-i18n="q.gais.m1">Peor</option><option value="-2" data-i18n="q.gais.m2">Mucho peor</option></select></div>
     <div id="cmpRes"></div></div>
   <div class="card ql-seg"><h3><svg class="i"><use href="#i-shield"/></svg><span data-i18n="q.seg.t">Seguridad vascular: recuerda</span></h3><ul data-i18n="q.seg.ul">
-<li>Por ecografía, las arterias labiales discurren de media a unos 5 mm de profundidad, sobre todo en el plano submucoso; en la línea media, dentro del labio rojo en todos los voluntarios estudiados.</li><li>Un metaanálisis de 2026 apoya inyectar hasta 3,5 mm de profundidad en la mayoría de regiones y hasta 4 mm en el bermellón superior, y recomienda ecografía antes de aumentos extensos.</li><li>Son medias de población: la anatomía de cada paciente varía. LabIA no indica técnicas, productos ni volúmenes.</li></ul><p class="help"><button class="btn btn-ghost btn-sm" id="btnVerEv" type="button" data-i18n="q.verev">Ver las fuentes</button></p></div>
+<li>Por ecografía, las arterias labiales discurren de media a unos 5 mm de profundidad, sobre todo en el plano submucoso; en la línea media, dentro del labio rojo en todos los voluntarios estudiados.</li><li>Un metaanálisis de 2026 apoya inyectar hasta 3,5 mm de profundidad en la mayoría de regiones y hasta 4 mm en el bermellón superior, y recomienda ecografía antes de aumentos extensos.</li><li>Son medias de población: la anatomía de cada paciente varía. LabIA muestra la orientación general del marco LCC, sin volúmenes ni dosis.</li></ul><p class="help"><button class="btn btn-ghost btn-sm" id="btnVerEv" type="button" data-i18n="q.verev">Ver las fuentes</button></p></div>
   <div class="card"><h3 data-i18n="q.iainf.t">Borrador del informe con IA (opcional)</h3><p class="help" data-i18n="q.iainf.lede">Sale solo el resumen numérico de la visita (medidas y grados), sin foto ni código. El código comprueba que las cifras que cite existan y elimina cualquier frase con volúmenes o dosis.</p>
     <div class="actions"><button class="btn btn-primary" id="btnIAinf" type="button"><svg class="i"><use href="#i-sparkles"/></svg><span data-i18n="q.iainf.b">Redactar el borrador</span></button></div><p class="help" id="iaInfEstado" role="status"></p><div id="iaInfRes"></div></div>
   <div class="card"><h3 data-i18n="Descargar">Descargar</h3><div class="actions" style="margin-top:0"><button class="btn btn-word" id="btnWord" type="button"><svg class="i"><use href="#i-doc"/></svg>Word</button><button class="btn btn-ghost" id="btnPng" type="button"><svg class="i"><use href="#i-download"/></svg><span data-i18n="q.png">Foto con puntos (PNG)</span></button><button class="btn btn-ghost" id="btnCsv" type="button">CSV</button><button class="btn btn-ghost" id="btnJson" type="button">JSON</button></div><p class="help" data-i18n="q.json.help">El JSON lleva la visita completa (puntos, calibración, medidas, grados) para reabrirla o integrarla con otras herramientas; incluye la foto solo si lo eliges al descargar.</p></div>
@@ -652,13 +663,13 @@ tr.ql-act td{background:#FFF6F1}.ql-mono{font:12px var(--mono)}.ql-nowrap{white-
   <div class="card"><h3 data-i18n="q.ev.escalas">Escalas y fuerza de la evidencia</h3><div class="table-wrap" id="tablaEv"></div></div>
   <div class="card ql-seg"><h3><svg class="i"><use href="#i-shield"/></svg><span data-i18n="q.ev.vasc">Anatomía vascular del labio</span></h3><div id="evVasc"></div></div>
   <div class="card"><h3 data-i18n="q.ev.limites">Lo que LabIA no hace</h3><ul data-i18n="q.ev.limites.ul">
-<li>No diagnostica ni indica tratamientos, productos, técnicas ni volúmenes.</li><li>No sustituye la exploración en consulta (palpación, dinámica, proyección de perfil) ni la ecografía.</li><li>La detección automática de puntos no está validada para medición clínica: revisa cada punto.</li><li>Las medidas en milímetros dependen de la calibración y de la foto (distancia, lente, postura).</li><li>Los grados de volumen usan descriptores propios, no las fotografías de las escalas validadas: para ensayos, usa la escala oficial.</li></ul></div>
+<li>No diagnostica. La orientación terapéutica que muestra es la de las tablas 1 y 3 de la LCC, ilustrativa y sin validar; no indica volúmenes ni dosis.</li><li>No sustituye la exploración en consulta (palpación, dinámica, proyección de perfil) ni la ecografía.</li><li>La detección automática de puntos no está validada para medición clínica: revisa cada punto.</li><li>Las medidas en milímetros dependen de la calibración y de la foto (distancia, lente, postura).</li><li>Los grados de volumen usan descriptores propios, no las fotografías de las escalas validadas: para ensayos, usa la escala oficial.</li></ul></div>
   <div class="card"><h3 data-i18n="q.ev.refs">Referencias</h3><ol class="ql-refs" id="listaRefs"></ol></div>
 </section>
 </main>
 
 
-<footer class="fa-foot"><hr><p><b>LabIA</b> · Elena Caride Miana · Fernando Borrás Rocher · Dra. Caride Medicina Estética & Antiaging; Universidad Miguel Hernández de Elche. <span data-i18n="f.pie">Herramienta de apoyo a la valoración clínica: no diagnostica ni indica tratamientos, y cada grado lo decide el profesional. Las fotos y los datos se guardan solo en este navegador.</span></p></footer>
+<footer class="fa-foot"><hr><p><b>LabIA</b> · Elena Caride Miana · Fernando Borrás Rocher · Dra. Caride Medicina Estética & Antiaging; Universidad Miguel Hernández de Elche. <span data-i18n="f.pie">Herramienta de apoyo a la valoración clínica: no diagnostica, y la orientación por grado es la del marco LCC publicado, ilustrativa y sin validar. Cada grado y cada tratamiento los decide el profesional. Las fotos y los datos se guardan solo en este navegador.</span></p></footer>
 <div class="bottomnav"><div class="bn-in"><button class="btn btn-ghost" id="navBack" type="button"><svg class="i"><use href="#i-left"/></svg><span data-i18n="Atrás">Atrás</span></button><div class="bn-hint" id="navHint"></div><button class="btn btn-primary" id="navNext" type="button"><span id="navNextTxt">Siguiente</span><svg class="i"><use href="#i-right"/></svg></button></div></div>
 
 <div class="modal" id="mIA" role="dialog" aria-modal="true" aria-labelledby="mIAT"><div class="modal-box"><div class="modal-head"><h2 id="mIAT" data-i18n="Inteligencia artificial">Inteligencia artificial</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body">
@@ -1428,7 +1439,7 @@ const I18N = {
     "s.ejemplo": "See an example",
     "s.enviar": "Send",
     "Descargar": "Download",
-    "f.pie": "Clinical assessment support tool: it does not diagnose or recommend treatments, and every grade is decided by the professional. Photos and data are stored only in this browser.",
+    "f.pie": "Clinical assessment support tool: it does not diagnose, and the guidance by grade is that of the published LCC framework, illustrative and not validated. The professional decides every grade and every treatment. Photos and data are stored only in this browser.",
     "q.hub.conc": "Inter-rater agreement",
     "q.hub.conc.s": "Train with a set of cases and measure your kappa against the expert or the group.",
     "q.hub.ev": "Evidence and safety",
@@ -1440,7 +1451,7 @@ const I18N = {
     "q.j3b": "Measurements",
     "q.j3s": "Proportions, mouth corners and asymmetries, calculated by code.",
     "q.j4b": "Classification",
-    "q.j4s": "Published scales with their evidence; you decide each grade.",
+    "q.j4s": "LCC and published scales with their evidence; you decide each grade.",
     "q.j5b": "Report",
     "q.j5s": "Summary, before and after, vascular safety and downloads.",
     "q.zl": "<li>Photos, landmarks, measurements and visits, stored in this browser</li><li>Automatic landmark detection (the model is downloaded once and runs here)</li><li>Calculations, agreement and downloads</li>",
@@ -1496,7 +1507,7 @@ const I18N = {
     "q.ratio.help": "There is no single ideal: each reference came from a different population and method. Use them as context, not as a target.",
     "q.calc.t": "Calculated proposals",
     "q.clas.t": "Classification by axes",
-    "q.clas.lede": "Choose a grade on each axis. Each scale shows its evidence; those marked 'calculated' bring a proposal from the code that you can accept or correct.",
+    "q.clas.lede": "Start with the five LCC domains: the final grade comes only from the most complex domain. Below are the supporting descriptive scales; those marked “calculated” bring a proposal from the code that you can accept or correct.",
     "q.clas.foto": "Crop of the mouth from this visit, to keep it in view while you classify.",
     "q.pro.t": "What the patient says (optional)",
     "q.faceq": "FACE-Q Satisfaction with Lips (0-100)",
@@ -1517,7 +1528,7 @@ const I18N = {
     "q.gais.m1": "Worse",
     "q.gais.m2": "Much worse",
     "q.seg.t": "Vascular safety: remember",
-    "q.seg.ul": "<li>On ultrasound, the labial arteries run at a mean depth of about 5 mm, mostly in the submucosal plane; in the midline, within the red lip in all volunteers studied.</li><li>A 2026 meta-analysis supports injecting up to 3.5 mm deep in most regions and up to 4 mm in the upper vermilion, and recommends ultrasound before extensive augmentation.</li><li>These are population averages: each patient's anatomy varies. LabIA does not indicate techniques, products or volumes.</li>",
+    "q.seg.ul": "<li>On ultrasound, the labial arteries run at a mean depth of about 5 mm, mostly in the submucosal plane; in the midline, within the red lip in all volunteers studied.</li><li>A 2026 meta-analysis supports injecting up to 3.5 mm deep in most regions and up to 4 mm in the upper vermilion, and recommends ultrasound before extensive augmentation.</li><li>These are population averages: each patient's anatomy varies. LabIA shows the general guidance of the LCC framework, without volumes or doses.</li>",
     "q.verev": "See the sources",
     "q.iainf.t": "Draft report with AI (optional)",
     "q.iainf.lede": "Only the numerical summary of the visit (measurements and grades) is sent, without photo or code. The code checks that the figures it cites exist and removes any sentence with volumes or doses.",
@@ -1558,7 +1569,7 @@ const I18N = {
     "q.ev.escalas": "Scales and strength of evidence",
     "q.ev.vasc": "Vascular anatomy of the lip",
     "q.ev.limites": "What LabIA does not do",
-    "q.ev.limites.ul": "<li>It does not diagnose or indicate treatments, products, techniques or volumes.</li><li>It does not replace the in-clinic examination (palpation, dynamics, profile projection) or ultrasound.</li><li>Automatic landmark detection is not validated for clinical measurement: review every landmark.</li><li>Millimetre measurements depend on calibration and on the photo (distance, lens, posture).</li><li>Volume grades use LabIA's own descriptors, not the photographs of the validated scales: for trials, use the official scale.</li>",
+    "q.ev.limites.ul": "<li>It does not diagnose. The therapeutic guidance it shows is that of LCC tables 1 and 3, illustrative and not validated; it does not indicate volumes or doses.</li><li>It does not replace the in-clinic examination (palpation, dynamics, profile projection) or ultrasound.</li><li>Automatic landmark detection is not validated for clinical measurement: review every landmark.</li><li>Millimetre measurements depend on calibration and on the photo (distance, lens, posture).</li><li>Volume grades use LabIA's own descriptors, not the photographs of the validated scales: for trials, use the official scale.</li>",
     "q.ev.refs": "References",
     "Inicio": "Home",
     "Foto": "Photo",
@@ -1813,6 +1824,46 @@ const I18N = {
     "Son medias de población: la anatomía de cada paciente varía. LabIA no indica técnicas, productos ni volúmenes.": "These are population averages: each patient's anatomy varies. LabIA does not indicate techniques, products or volumes.",
     "Se enviarán unos {0} caracteres a {1}. Se han enmascarado {2} dato(s) personales.": "About {0} characters will be sent to {1}. {2} personal data item(s) have been masked.",
     "La distancia de calibración mide solo {0} píxeles: un error de un píxel cambia los milímetros un {1} %. Usa una foto de más resolución o una regla más larga.": "The calibration distance is only {0} pixels: a one-pixel error changes the millimetres by {1}%. Use a higher-resolution photo or a longer ruler.",
+    "hero.h1": "Classify lip complexity with the LCC, <em>with measurements calculated by code</em>",
+    "hero.lede": "Upload a frontal photo: LabIA locates the lip landmarks, calculates proportions, mouth corners and asymmetries, and guides you through the five domains of the Lip Complexity Classification (LCC) and the published descriptive scales. You decide each grade; the app shows the guidance for each grade, the evidence for each scale and how much you agree with other raters.",
+    "title": "LabIA · Lip complexity (LCC) with photo measurement",
+    "q.apoyo.t": "Supporting descriptive scales",
+    "q.apoyo.lede": "They describe specific lip features and feed the LCC domains. Each one states its evidence.",
+    "Bermellón inferior": "Lower vermilion",
+    "Bermellón superior": "Upper vermilion",
+    "Características clínicas e implicaciones técnicas": "Clinical characteristics and technical implications",
+    "Cinco dominios; el grado final es el del dominio más complejo. Marco conceptual publicado por la Dra. Caride en 2026, aún sin validar.": "Five domains; the final grade is that of the most complex domain. Conceptual framework published by Dr Caride in 2026, not yet validated.",
+    "Cortes de volumen de la LCC (LFS 1–5)": "LCC volume cut-offs (LFS 1–5)",
+    "Dominio LCC": "LCC domain",
+    "Enfoque terapéutico": "Therapeutic approach",
+    "Envejecimiento: forma (Penna)": "Ageing: shape (Penna)",
+    "Envejecimiento: superficie (Penna)": "Ageing: surface (Penna)",
+    "LCC · grado final": "LCC · final grade",
+    "La LCC propone que los morfotipos de envejecimiento informen este dominio; la correspondencia no está validada.": "The LCC suggests that ageing morphotypes inform this domain; the correspondence is not validated.",
+    "Las medidas no tienen umbrales validados para la LCC: úsalas como apoyo de tu juicio.": "The measurements have no validated thresholds for the LCC: use them to support your judgement.",
+    "Lip Complexity Classification (LCC)": "Lip Complexity Classification (LCC)",
+    "Lo determina: {0}": "Determined by: {0}",
+    "Localización": "Location",
+    "Marco conceptual sin validar": "Conceptual framework, not validated",
+    "Marco de la Dra. Caride (2026): cinco dominios (volumen relativo, forma y simetría, envejecimiento, calidad del tejido y tratamientos previos) y tres grados de complejidad. El grado final es el del dominio más complejo. Es un marco conceptual aún sin validar: LabIA sirve también para estudiar su concordancia.": "Dr Caride's framework (2026): five domains (relative volume, shape and symmetry, ageing, tissue quality and previous treatments) and three complexity grades. The final grade is that of the most complex domain. It is a conceptual framework not yet validated: LabIA can also be used to study its inter-rater agreement.",
+    "Morfotipo de envejecimiento": "Ageing morphotype",
+    "Objetivo principal": "Primary objective",
+    "Orientación del marco LCC (tablas 1 y 3)": "LCC framework guidance (tables 1 and 3)",
+    "Orientación ilustrativa y educativa de la LCC (tablas 1 y 3), no un protocolo: producto, plano, técnica y volumen se individualizan según la anatomía, los antecedentes, la calidad del tejido y los objetivos del paciente. La asociación entre grado y estrategia no está validada.": "Illustrative, educational guidance from the LCC (tables 1 and 3), not a protocol: product, plane, technique and volume are individualised according to the patient's anatomy, history, tissue quality and goals. The association between grade and strategy is not validated.",
+    "Pendientes: {0}": "Pending: {0}",
+    "Perfil de producto": "Product profile",
+    "Plano de inyección": "Injection plane",
+    "Se valora en la anamnesis y la palpación: rellenos previos, migración del producto y nódulos.": "Assessed through history and palpation: previous fillers, product migration and nodules.",
+    "Se valora en la exploración: hidratación y elasticidad de la mucosa y actividad del orbicular en dinámica. No se puede medir en una foto.": "Assessed on examination: mucosal hydration and elasticity, and dynamic orbicularis oris activity. It cannot be measured on a photo.",
+    "Son medias de población: la anatomía de cada paciente varía. LabIA muestra la orientación general del marco LCC, sin volúmenes ni dosis.": "These are population averages: each patient's anatomy varies. LabIA shows the general guidance of the LCC framework, without volumes or doses.",
+    "Técnica": "Technique",
+    "Valoración": "Rating",
+    "Volumen del labio inferior": "Lower lip volume",
+    "Volumen del labio superior": "Upper lip volume",
+    "el grado puede subir al valorarlos": "the grade may rise once they are rated",
+    "grado final": "final grade",
+    "provisional": "provisional",
+    "sin valorar": "not rated",
     "ej.objetivo": "More border definition and a little more volume in the upper lip, with a natural look."
   },
   pt: {
@@ -1821,7 +1872,7 @@ const I18N = {
     "s.ejemplo": "Ver um exemplo",
     "s.enviar": "Enviar",
     "Descargar": "Descarregar",
-    "f.pie": "Ferramenta de apoio à avaliação clínica: não diagnostica nem indica tratamentos, e cada grau é decidido pelo profissional. As fotografias e os dados são guardados apenas neste navegador.",
+    "f.pie": "Ferramenta de apoio à avaliação clínica: não diagnostica, e a orientação por grau é a do quadro LCC publicado, ilustrativa e não validada. Cada grau e cada tratamento são decididos pelo profissional. As fotografias e os dados são guardados apenas neste navegador.",
     "q.hub.conc": "Concordância entre avaliadores",
     "q.hub.conc.s": "Treine com um conjunto de casos e meça o seu kappa face à especialista ou ao grupo.",
     "q.hub.ev": "Evidência e segurança",
@@ -1833,7 +1884,7 @@ const I18N = {
     "q.j3b": "Medidas",
     "q.j3s": "Proporções, comissuras e assimetrias, calculadas por código.",
     "q.j4b": "Classificação",
-    "q.j4s": "Escalas publicadas com a sua evidência; decide cada grau.",
+    "q.j4s": "LCC e escalas publicadas com a sua evidência; decide cada grau.",
     "q.j5b": "Relatório",
     "q.j5s": "Ficha, antes e depois, segurança vascular e descarregamentos.",
     "q.zl": "<li>As fotografias, os pontos, as medidas e as consultas, guardados neste navegador</li><li>A deteção automática de pontos (o modelo é descarregado uma vez e corre aqui)</li><li>Os cálculos, a concordância e os descarregamentos</li>",
@@ -1889,7 +1940,7 @@ const I18N = {
     "q.ratio.help": "Não existe um único ideal: cada referência saiu de uma população e de um método diferentes. Use-as como contexto, não como objetivo.",
     "q.calc.t": "Propostas calculadas",
     "q.clas.t": "Classificação por eixos",
-    "q.clas.lede": "Escolha um grau em cada eixo. Cada escala indica a sua evidência; as marcadas «calculada» trazem uma proposta do código que pode aceitar ou corrigir.",
+    "q.clas.lede": "Comece pelos cinco domínios da LCC: o grau final sai apenas do domínio mais complexo. Abaixo, as escalas descritivas de apoio; as marcadas «calculada» trazem uma proposta do código que pode aceitar ou corrigir.",
     "q.clas.foto": "Recorte da boca desta consulta, para o ter à vista enquanto classifica.",
     "q.pro.t": "O que diz o doente (opcional)",
     "q.faceq": "FACE-Q Satisfação com os lábios (0-100)",
@@ -1910,7 +1961,7 @@ const I18N = {
     "q.gais.m1": "Pior",
     "q.gais.m2": "Muito pior",
     "q.seg.t": "Segurança vascular: lembre-se",
-    "q.seg.ul": "<li>Por ecografia, as artérias labiais passam em média a cerca de 5 mm de profundidade, sobretudo no plano submucoso; na linha média, dentro do lábio vermelho em todos os voluntários estudados.</li><li>Uma meta-análise de 2026 apoia injetar até 3,5 mm de profundidade na maioria das regiões e até 4 mm no vermelhão superior, e recomenda ecografia antes de aumentos extensos.</li><li>São médias populacionais: a anatomia de cada doente varia. A LabIA não indica técnicas, produtos nem volumes.</li>",
+    "q.seg.ul": "<li>Por ecografia, as artérias labiais passam em média a cerca de 5 mm de profundidade, sobretudo no plano submucoso; na linha média, dentro do lábio vermelho em todos os voluntários estudados.</li><li>Uma meta-análise de 2026 apoia injetar até 3,5 mm de profundidade na maioria das regiões e até 4 mm no vermelhão superior, e recomenda ecografia antes de aumentos extensos.</li><li>São médias populacionais: a anatomia de cada doente varia. A LabIA mostra a orientação geral do quadro LCC, sem volumes nem doses.</li>",
     "q.verev": "Ver as fontes",
     "q.iainf.t": "Rascunho do relatório com IA (opcional)",
     "q.iainf.lede": "Só sai o resumo numérico da consulta (medidas e graus), sem fotografia nem código. O código verifica que os números citados existem e elimina qualquer frase com volumes ou doses.",
@@ -1951,7 +2002,7 @@ const I18N = {
     "q.ev.escalas": "Escalas e força da evidência",
     "q.ev.vasc": "Anatomia vascular do lábio",
     "q.ev.limites": "O que a LabIA não faz",
-    "q.ev.limites.ul": "<li>Não diagnostica nem indica tratamentos, produtos, técnicas nem volumes.</li><li>Não substitui a observação em consulta (palpação, dinâmica, projeção de perfil) nem a ecografia.</li><li>A deteção automática de pontos não está validada para medição clínica: reveja cada ponto.</li><li>As medidas em milímetros dependem da calibração e da fotografia (distância, lente, postura).</li><li>Os graus de volume usam descritores próprios, não as fotografias das escalas validadas: para ensaios, use a escala oficial.</li>",
+    "q.ev.limites.ul": "<li>Não diagnostica. A orientação terapêutica que mostra é a das tabelas 1 e 3 da LCC, ilustrativa e não validada; não indica volumes nem doses.</li><li>Não substitui a observação em consulta (palpação, dinâmica, projeção de perfil) nem a ecografia.</li><li>A deteção automática de pontos não está validada para medição clínica: reveja cada ponto.</li><li>As medidas em milímetros dependem da calibração e da fotografia (distância, lente, postura).</li><li>Os graus de volume usam descritores próprios, não as fotografias das escalas validadas: para ensaios, use a escala oficial.</li>",
     "q.ev.refs": "Referências",
     "Inicio": "Início",
     "Foto": "Fotografia",
@@ -2206,6 +2257,46 @@ const I18N = {
     "Son medias de población: la anatomía de cada paciente varía. LabIA no indica técnicas, productos ni volúmenes.": "São médias populacionais: a anatomia de cada doente varia. A LabIA não indica técnicas, produtos nem volumes.",
     "Se enviarán unos {0} caracteres a {1}. Se han enmascarado {2} dato(s) personales.": "Serão enviados cerca de {0} caracteres para {1}. Foram mascarados {2} dado(s) pessoais.",
     "La distancia de calibración mide solo {0} píxeles: un error de un píxel cambia los milímetros un {1} %. Usa una foto de más resolución o una regla más larga.": "A distância de calibração mede só {0} píxeis: um erro de um píxel altera os milímetros em {1} %. Use uma fotografia de maior resolução ou uma régua mais longa.",
+    "hero.h1": "Classifique a complexidade labial com a LCC, <em>com as medidas calculadas por código</em>",
+    "hero.lede": "Carregue uma fotografia frontal: a LabIA localiza os pontos do lábio, calcula proporções, comissuras e assimetrias, e acompanha-o pelos cinco domínios da Lip Complexity Classification (LCC) e pelas escalas descritivas publicadas. Decide cada grau; a app mostra a orientação de cada grau, a evidência de cada escala e quanto coincide com outros avaliadores.",
+    "title": "LabIA · Complexidade labial (LCC) com medição sobre fotografia",
+    "q.apoyo.t": "Escalas descritivas de apoio",
+    "q.apoyo.lede": "Descrevem traços concretos do lábio e alimentam os domínios da LCC. Cada uma indica a sua evidência.",
+    "Bermellón inferior": "Vermelhão inferior",
+    "Bermellón superior": "Vermelhão superior",
+    "Características clínicas e implicaciones técnicas": "Características clínicas e implicações técnicas",
+    "Cinco dominios; el grado final es el del dominio más complejo. Marco conceptual publicado por la Dra. Caride en 2026, aún sin validar.": "Cinco domínios; o grau final é o do domínio mais complexo. Quadro conceptual publicado pela Dra. Caride em 2026, ainda não validado.",
+    "Cortes de volumen de la LCC (LFS 1–5)": "Cortes de volume da LCC (LFS 1–5)",
+    "Dominio LCC": "Domínio LCC",
+    "Enfoque terapéutico": "Abordagem terapêutica",
+    "Envejecimiento: forma (Penna)": "Envelhecimento: forma (Penna)",
+    "Envejecimiento: superficie (Penna)": "Envelhecimento: superfície (Penna)",
+    "LCC · grado final": "LCC · grau final",
+    "La LCC propone que los morfotipos de envejecimiento informen este dominio; la correspondencia no está validada.": "A LCC propõe que os morfótipos de envelhecimento informem este domínio; a correspondência não está validada.",
+    "Las medidas no tienen umbrales validados para la LCC: úsalas como apoyo de tu juicio.": "As medidas não têm limiares validados para a LCC: use-as como apoio ao seu juízo.",
+    "Lip Complexity Classification (LCC)": "Lip Complexity Classification (LCC)",
+    "Lo determina: {0}": "Determinado por: {0}",
+    "Localización": "Localização",
+    "Marco conceptual sin validar": "Quadro conceptual não validado",
+    "Marco de la Dra. Caride (2026): cinco dominios (volumen relativo, forma y simetría, envejecimiento, calidad del tejido y tratamientos previos) y tres grados de complejidad. El grado final es el del dominio más complejo. Es un marco conceptual aún sin validar: LabIA sirve también para estudiar su concordancia.": "Quadro da Dra. Caride (2026): cinco domínios (volume relativo, forma e simetria, envelhecimento, qualidade do tecido e tratamentos prévios) e três graus de complexidade. O grau final é o do domínio mais complexo. É um quadro conceptual ainda não validado: a LabIA serve também para estudar a sua concordância.",
+    "Morfotipo de envejecimiento": "Morfótipo de envelhecimento",
+    "Objetivo principal": "Objetivo principal",
+    "Orientación del marco LCC (tablas 1 y 3)": "Orientação do quadro LCC (tabelas 1 e 3)",
+    "Orientación ilustrativa y educativa de la LCC (tablas 1 y 3), no un protocolo: producto, plano, técnica y volumen se individualizan según la anatomía, los antecedentes, la calidad del tejido y los objetivos del paciente. La asociación entre grado y estrategia no está validada.": "Orientação ilustrativa e educativa da LCC (tabelas 1 e 3), não um protocolo: produto, plano, técnica e volume individualizam-se segundo a anatomia, os antecedentes, a qualidade do tecido e os objetivos do doente. A associação entre grau e estratégia não está validada.",
+    "Pendientes: {0}": "Pendentes: {0}",
+    "Perfil de producto": "Perfil de produto",
+    "Plano de inyección": "Plano de injeção",
+    "Se valora en la anamnesis y la palpación: rellenos previos, migración del producto y nódulos.": "Avalia-se na anamnese e na palpação: preenchimentos prévios, migração do produto e nódulos.",
+    "Se valora en la exploración: hidratación y elasticidad de la mucosa y actividad del orbicular en dinámica. No se puede medir en una foto.": "Avalia-se na observação: hidratação e elasticidade da mucosa e atividade do orbicular em dinâmica. Não se pode medir numa fotografia.",
+    "Son medias de población: la anatomía de cada paciente varía. LabIA muestra la orientación general del marco LCC, sin volúmenes ni dosis.": "São médias populacionais: a anatomia de cada doente varia. A LabIA mostra a orientação geral do quadro LCC, sem volumes nem doses.",
+    "Técnica": "Técnica",
+    "Valoración": "Avaliação",
+    "Volumen del labio inferior": "Volume do lábio inferior",
+    "Volumen del labio superior": "Volume do lábio superior",
+    "el grado puede subir al valorarlos": "o grau pode subir ao avaliá-los",
+    "grado final": "grau final",
+    "provisional": "provisório",
+    "sin valorar": "por avaliar",
     "ej.objetivo": "Mais definição do bordo e um pouco mais de volume no lábio superior, com aspeto natural."
   },
 };
@@ -2243,12 +2334,34 @@ const HVID_MM = 11.71;   // diámetro corneal horizontal medio (Rüfer 2005), se
 
 /* Escalas clínicas. «ord» = ordinal (para kappa ponderado); «ev» = referencia y fuerza de la evidencia. */
 const EJES = [
+  {id: 'lfs', grupo: 'lcc', ord: true, ref: 'lcc', n: {es: 'LCC · Volumen relativo (LFS 1–5)', en: 'LCC · Relative volume (LFS 1–5)', pt: 'LCC · Volume relativo (LFS 1–5)'},
+    ops: [['1', {es: '1 · Muy fino', en: '1 · Very thin', pt: '1 · Muito fino'}, {es: 'Volumen relativo bajo → grado III.', en: 'Low relative volume → grade III.', pt: 'Volume relativo baixo → grau III.'}],
+      ['2', {es: '2 · Fino', en: '2 · Thin', pt: '2 · Fino'}, {es: 'Volumen moderado → grado II.', en: 'Moderate volume → grade II.', pt: 'Volume moderado → grau II.'}],
+      ['3', {es: '3 · Moderado', en: '3 · Moderate', pt: '3 · Moderado'}, {es: 'Volumen moderado → grado II.', en: 'Moderate volume → grade II.', pt: 'Volume moderado → grau II.'}],
+      ['4', {es: '4 · Lleno', en: '4 · Full', pt: '4 · Cheio'}, {es: 'Volumen relativo alto → grado I.', en: 'High relative volume → grade I.', pt: 'Volume relativo alto → grau I.'}],
+      ['5', {es: '5 · Muy lleno', en: '5 · Very full', pt: '5 · Muito cheio'}, {es: 'Volumen relativo alto → grado I.', en: 'High relative volume → grade I.', pt: 'Volume relativo alto → grau I.'}]]},
+  {id: 'lccForma', grupo: 'lcc', ord: true, ref: 'lcc', n: {es: 'LCC · Forma y simetría', en: 'LCC · Shape and symmetry', pt: 'LCC · Forma e simetria'},
+    ops: [['I', {es: 'Grado I', en: 'Grade I', pt: 'Grau I'}, {es: 'Conservada y simétrica: arquitectura labial bien definida y proporcionada.', en: 'Preserved and symmetric: well-defined, proportional lip architecture.', pt: 'Conservada e simétrica: arquitetura labial bem definida e proporcionada.'}],
+      ['II', {es: 'Grado II', en: 'Grade II', pt: 'Grau II'}, {es: 'Parcialmente conservada: leve pérdida de definición del contorno y/o asimetrías leves.', en: 'Partially preserved: mild loss of contour definition and/or mild asymmetries.', pt: 'Parcialmente conservada: ligeira perda de definição do contorno e/ou assimetrias ligeiras.'}],
+      ['III', {es: 'Grado III', en: 'Grade III', pt: 'Grau III'}, {es: 'Indefinida, asimétrica o con cicatrices: pérdida de la definición arquitectónica, asimetrías marcadas y/o cicatrices.', en: 'Undefined, asymmetric or scarred: loss of architectural definition, marked asymmetries and/or scars.', pt: 'Indefinida, assimétrica ou com cicatrizes: perda da definição arquitetónica, assimetrias marcadas e/ou cicatrizes.'}]]},
+  {id: 'lccEnv', grupo: 'lcc', ord: true, ref: 'lcc', n: {es: 'LCC · Envejecimiento perioral', en: 'LCC · Perioral ageing', pt: 'LCC · Envelhecimento perioral'},
+    ops: [['I', {es: 'Grado I', en: 'Grade I', pt: 'Grau I'}, {es: 'Sin signos: ausencia de líneas finas y de pérdida de volumen.', en: 'No signs: no fine lines and no volume loss.', pt: 'Sem sinais: ausência de linhas finas e de perda de volume.'}],
+      ['II', {es: 'Grado II', en: 'Grade II', pt: 'Grau II'}, {es: 'Signos tempranos: desinflado labial y/o inicio de líneas finas periorales con leve pérdida de volumen.', en: 'Early signs: lip deflation and/or onset of fine perioral lines with mild volume reduction.', pt: 'Sinais precoces: desinsuflação labial e/ou início de linhas finas periorais com ligeira perda de volume.'}],
+      ['III', {es: 'Grado III', en: 'Grade III', pt: 'Grau III'}, {es: 'Signos importantes: pérdida marcada de volumen, líneas profundas y mala calidad cutánea.', en: 'Marked signs: marked volume loss, deep lines and poor skin quality.', pt: 'Sinais importantes: perda marcada de volume, linhas profundas e má qualidade cutânea.'}]]},
+  {id: 'lccTejido', grupo: 'lcc', ord: true, ref: 'lcc', n: {es: 'LCC · Calidad del tejido', en: 'LCC · Tissue quality', pt: 'LCC · Qualidade do tecido'},
+    ops: [['I', {es: 'Grado I', en: 'Grade I', pt: 'Grau I'}, {es: 'Buena mucosa, músculo no hipercontráctil; tejidos hidratados y elásticos.', en: 'Good mucosa, non-hypercontractile muscle; well-hydrated, elastic tissues.', pt: 'Boa mucosa, músculo não hipercontrátil; tecidos hidratados e elásticos.'}],
+      ['II', {es: 'Grado II', en: 'Grade II', pt: 'Grau II'}, {es: 'Mucosa buena o adecuada, músculo contráctil con actividad leve o moderada.', en: 'Good or adequate mucosa, contractile muscle with mild to moderate activity.', pt: 'Mucosa boa ou adequada, músculo contrátil com atividade ligeira ou moderada.'}],
+      ['III', {es: 'Grado III', en: 'Grade III', pt: 'Grau III'}, {es: 'Mucosa pobre: fina, deshidratada o atrófica, con hiperactividad muscular frecuente.', en: 'Poor mucosa: thin, dehydrated or atrophic, with frequent muscular hyperactivity.', pt: 'Mucosa pobre: fina, desidratada ou atrófica, com hiperatividade muscular frequente.'}]]},
+  {id: 'lccPrev', grupo: 'lcc', ord: true, ref: 'lcc', n: {es: 'LCC · Tratamientos previos', en: 'LCC · Previous treatments', pt: 'LCC · Tratamentos prévios'},
+    ops: [['I', {es: 'Grado I', en: 'Grade I', pt: 'Grau I'}, {es: 'Ninguno: sin rellenos ni procedimientos previos en la zona.', en: 'None: no fillers or previous procedures in the area.', pt: 'Nenhum: sem preenchimentos nem procedimentos prévios na zona.'}],
+      ['II', {es: 'Grado II', en: 'Grade II', pt: 'Grau II'}, {es: 'Rellenos previos sin complicaciones: sin migración ni nódulos.', en: 'Previous fillers without complications: no migration or nodules.', pt: 'Preenchimentos prévios sem complicações: sem migração nem nódulos.'}],
+      ['III', {es: 'Grado III', en: 'Grade III', pt: 'Grau III'}, {es: 'Rellenos previos con migración del producto y/o nódulos palpables.', en: 'Previous fillers with product migration and/or palpable nodules.', pt: 'Preenchimentos prévios com migração do produto e/ou nódulos palpáveis.'}]]},
   {id: 'volS', grupo: 'vol', ord: true, ref: 'lfs', n: {es: 'Volumen del labio superior', en: 'Upper lip volume', pt: 'Volume do lábio superior'},
-    ops: [['0', {es: 'Mínimo', en: 'Minimal', pt: 'Mínimo'}, {es: 'Bermellón casi imperceptible, sin proyección.', en: 'Vermilion barely visible, no projection.', pt: 'Vermelhão quase impercetível, sem projeção.'}],
-      ['1', {es: 'Leve', en: 'Mild', pt: 'Ligeiro'}, {es: 'Bermellón fino, poca proyección.', en: 'Thin vermilion, little projection.', pt: 'Vermelhão fino, pouca projeção.'}],
-      ['2', {es: 'Moderado', en: 'Moderate', pt: 'Moderado'}, {es: 'Altura y proyección intermedias.', en: 'Intermediate height and projection.', pt: 'Altura e projeção intermédias.'}],
-      ['3', {es: 'Marcado', en: 'Marked', pt: 'Marcado'}, {es: 'Bermellón alto y bien proyectado.', en: 'Tall, well-projected vermilion.', pt: 'Vermelhão alto e bem projetado.'}],
-      ['4', {es: 'Muy marcado', en: 'Very marked', pt: 'Muito marcado'}, {es: 'Bermellón muy alto y muy proyectado.', en: 'Very tall, very projected vermilion.', pt: 'Vermelhão muito alto e muito projetado.'}]]},
+    ops: [['1', {es: 'Muy fino', en: 'Very thin', pt: 'Muito fino'}, {es: 'Bermellón casi imperceptible, sin proyección.', en: 'Vermilion barely visible, no projection.', pt: 'Vermelhão quase impercetível, sem projeção.'}],
+      ['2', {es: 'Fino', en: 'Thin', pt: 'Fino'}, {es: 'Bermellón fino, poca proyección.', en: 'Thin vermilion, little projection.', pt: 'Vermelhão fino, pouca projeção.'}],
+      ['3', {es: 'Moderado', en: 'Moderate', pt: 'Moderado'}, {es: 'Altura y proyección intermedias.', en: 'Intermediate height and projection.', pt: 'Altura e projeção intermédias.'}],
+      ['4', {es: 'Lleno', en: 'Full', pt: 'Cheio'}, {es: 'Bermellón alto y bien proyectado.', en: 'Tall, well-projected vermilion.', pt: 'Vermelhão alto e bem projetado.'}],
+      ['5', {es: 'Muy lleno', en: 'Very full', pt: 'Muito cheio'}, {es: 'Bermellón muy alto y muy proyectado.', en: 'Very tall, very projected vermilion.', pt: 'Vermelhão muito alto e muito projetado.'}]]},
   {id: 'volI', grupo: 'vol', ord: true, ref: 'lfs', n: {es: 'Volumen del labio inferior', en: 'Lower lip volume', pt: 'Volume do lábio inferior'}, ops: null},
   {id: 'lctS', grupo: 'lct', ord: false, ref: 'lct', n: {es: 'Tubérculos del labio superior (LCT)', en: 'Upper lip tubercles (LCT)', pt: 'Tubérculos do lábio superior (LCT)'},
     ops: [['1', {es: 'Tipo 1', en: 'Type 1', pt: 'Tipo 1'}, {es: 'Un tubérculo central grande que ocupa todo el tercio medio.', en: 'One large central tubercle occupying the whole middle third.', pt: 'Um tubérculo central grande que ocupa todo o terço médio.'}],
@@ -2287,11 +2400,17 @@ const EJES = [
 ];
 EJES.find(e => e.id === 'volI').ops = EJES.find(e => e.id === 'volS').ops;
 const EJE = Object.fromEntries(EJES.map(e => [e.id, e]));
+/* eje calculado solo para la concordancia: el grado LCC final de cada evaluador */
+EJE.lccG = {id: 'lccG', grupo: 'lccg', ord: true, ref: 'lcc', n: {es: 'LCC · grado final (con los dominios valorados)', en: 'LCC · final grade (with the domains rated)', pt: 'LCC · grau final (com os domínios avaliados)'}, ops: EJE.lccForma.ops};
 
 /* Referencias (DOI comprobados) y resumen de la evidencia de cada escala. */
 const REFS = {
+  lcc: {c: 'Caride Miana E. The Lip Complexity Classification (LCC): a proposed framework integrating anatomical assessment with therapeutic decision-making in lip augmentation. Clin Cosmet Investig Dermatol. 2026;19:634221.', doi: '10.2147/CCID.S634221',
+    ev: {es: 'Marco conceptual elaborado por experiencia clínica: cinco dominios y tres grados de complejidad, con el grado final igual al del dominio más complejo. La autora indica que aún no tiene validación prospectiva ni estudio de concordancia entre evaluadores; la orientación terapéutica es ilustrativa y educativa, no un algoritmo prescriptivo.', en: 'Conceptual framework derived from clinical experience: five domains and three complexity grades, with the final grade equal to the most complex domain. The author states that it has not yet undergone prospective validation or inter-rater reliability assessment; the therapeutic guidance is illustrative and educational, not a prescriptive algorithm.', pt: 'Quadro conceptual elaborado a partir da experiência clínica: cinco domínios e três graus de complexidade, sendo o grau final o do domínio mais complexo. A autora indica que ainda não tem validação prospetiva nem estudo de concordância entre avaliadores; a orientação terapêutica é ilustrativa e educativa, não um algoritmo prescritivo.'}, nivel: 'conceptual'},
+  muller: {c: 'Müller DS, Grablowitz D, Krames-Juerss A, Worseg A. Lip augmentation with saypha lips lidocaine: a postmarket, prospective, open-label, randomized clinical study to evaluate its efficacy and short- and long-term safety. Aesthet Surg J. 2025;45(1):84-97.', doi: '10.1093/asj/sjae149',
+    ev: {es: 'Ensayo clínico que usa la escala de plenitud labial de 5 grados (1–5); la LCC toma de ella sus cortes de volumen (5–4, 3–2 y 1). LabIA usa descriptores verbales propios, no las fotografías de referencia.', en: 'Clinical trial using the 5-grade lip fullness scale (1–5); the LCC takes its volume cut-offs from it (5–4, 3–2 and 1). LabIA uses its own verbal descriptors, not the reference photographs.', pt: 'Ensaio clínico que usa a escala de plenitude labial de 5 graus (1–5); a LCC toma dela os seus cortes de volume (5–4, 3–2 e 1). A LabIA usa descritores verbais próprios, não as fotografias de referência.'}, nivel: 'alta'},
   lfs: {c: 'Werschler WP, et al. Development and validation of a photographic scale for assessment of lip fullness. Aesthet Surg J. 2015;35(3):294-307.', doi: '10.1093/asj/sju025',
-    ev: {es: 'Escala fotonumérica de 5 puntos validada por 21 clínicos con 144 imágenes 3D; una diferencia de 1 punto es clínicamente relevante. Aquí se usan descriptores verbales propios: para ensayos, usa la escala oficial con sus fotografías.', en: 'A 5-point photonumeric scale validated by 21 clinicians on 144 3D images; a 1-point difference is clinically meaningful. LabIA uses its own verbal descriptors: for trials, use the official scale with its photographs.', pt: 'Escala fotonumérica de 5 pontos validada por 21 clínicos com 144 imagens 3D; uma diferença de 1 ponto é clinicamente relevante. Aqui usam-se descritores verbais próprios: para ensaios, use a escala oficial com as suas fotografias.'}, nivel: 'alta'},
+    ev: {es: 'Escala fotonumérica de 5 puntos validada por 21 clínicos con 144 imágenes 3D; una diferencia de 1 punto es clínicamente relevante. Aquí se numera de 1 a 5, como en la LCC, y se usan descriptores verbales propios: para ensayos, usa la escala oficial con sus fotografías.', en: 'A 5-point photonumeric scale validated by 21 clinicians on 144 3D images; a 1-point difference is clinically meaningful. LabIA numbers it from 1 to 5, as in the LCC, and uses its own verbal descriptors: for trials, use the official scale with its photographs.', pt: 'Escala fotonumérica de 5 pontos validada por 21 clínicos com 144 imagens 3D; uma diferença de 1 ponto é clinicamente relevante. Aqui numera-se de 1 a 5, como na LCC, e usam-se descritores verbais próprios: para ensaios, use a escala oficial com as suas fotografias.'}, nivel: 'alta'},
   mlfas: {c: 'Bloom J, Kaplan J, Verma A, et al. Development and validation of a photonumeric scale for evaluation of lip fullness. J Drugs Dermatol. 2023;22(3):274-281.', doi: '10.36849/JDD.7309', ev: {es: 'Otra escala fotonumérica de 5 puntos (Merz), desarrollada con hombres y mujeres de varias edades y fototipos.', en: 'Another 5-point photonumeric scale (Merz), developed with men and women of several ages and skin types.', pt: 'Outra escala fotonumérica de 5 pontos (Merz), desenvolvida com homens e mulheres de várias idades e fototipos.'}, nivel: 'alta'},
   lct: {c: 'Harris S, Alfertshofer M, Allen R, Castellari F, Othoro D, Bran G, Cotofana S. Introduction of the Lip Classification of Tubercles: a novel approach to minimally invasive aesthetic lip treatments. Aesthet Surg J Open Forum. 2023;5:ojad007.', doi: '10.1093/asjof/ojad007',
     ev: {es: '214 fotografías y 4 evaluadores. La primera vez la coincidencia fue baja (36 % superior, 43 % inferior); tras 20 minutos de formación subió a un kappa medio de 0,85. Conclusión práctica: entrénate antes de usarla.', en: '214 photographs and 4 raters. First-time agreement was low (36% upper, 43% lower); after 20 minutes of training it rose to a mean kappa of 0.85. Practical takeaway: train before using it.', pt: '214 fotografias e 4 avaliadores. Na primeira vez a concordância foi baixa (36 % superior, 43 % inferior); após 20 minutos de formação subiu para um kappa médio de 0,85. Conclusão prática: treine antes de a usar.'}, nivel: 'media'},
@@ -2315,6 +2434,38 @@ const REFS = {
 };
 /* Proporciones de referencia superior:inferior. No hay un ideal único: se muestran todas con su fuente. */
 const IDEALES = [{r: 1.0, ref: 'heid', et: 'Heidekrueger 2017'}, {r: 1.6, ref: 'eye22', et: 'PRS 2022'}, {r: 2.0, ref: 'popenko', et: 'Popenko 2017'}];
+
+/* ── Lip Complexity Classification (Caride Miana, 2026): dominios, regla del grado y orientación de las tablas 1 y 3 (sin volúmenes) ── */
+const LCC_DOM = ['lfs', 'lccForma', 'lccEnv', 'lccTejido', 'lccPrev'];
+const LCC_GRADOS = {
+  I: {nombre: {es: 'Grado I · complejidad baja', en: 'Grade I · low complexity', pt: 'Grau I · complexidade baixa'}, color: '#0E8C7A',
+    objetivo: {es: 'Embellecimiento y volumización', en: 'Beautification and volumization', pt: 'Embelezamento e volumização'},
+    enfoque: {es: 'Realce predominante de los compartimentos labiales anteriores con un enfoque volumétrico.', en: 'Predominant enhancement of the anterior lip compartments using a volumetric approach.', pt: 'Realce predominante dos compartimentos labiais anteriores com uma abordagem volumétrica.'},
+    loc: {es: 'Labios', en: 'Lips', pt: 'Lábios'},
+    prod: {es: '1 producto: relleno de ácido hialurónico suave para labios', en: '1 product: soft hyaluronic acid filler for lips', pt: '1 produto: preenchimento de ácido hialurónico suave para lábios'},
+    plano: {es: 'Compartimento labial anterior y/o posterior', en: 'Anterior and/or posterior labial compartment', pt: 'Compartimento labial anterior e/ou posterior'},
+    tec: {es: 'Aguja o cánula', en: 'Needle or cannula', pt: 'Agulha ou cânula'},
+    clin: [{es: 'Volumen y proyección conservados (LFS 4–5)', en: 'Preserved lip volume and projection (LFS 4–5)', pt: 'Volume e projeção conservados (LFS 4–5)'}, {es: 'Arquitectura del bermellón simétrica', en: 'Symmetrical vermilion architecture', pt: 'Arquitetura do vermelhão simétrica'}, {es: 'Signos de envejecimiento perioral mínimos o ausentes', en: 'Minimal or absent perioral ageing signs', pt: 'Sinais de envelhecimento perioral mínimos ou ausentes'}, {es: 'Mucosa hidratada y elástica; orbicular no hiperdinámico', en: 'Adequate mucosal hydration and elasticity; non-hyperdynamic orbicularis oris', pt: 'Mucosa hidratada e elástica; orbicular não hiperdinâmico'}, {es: 'Sin rellenos previos', en: 'No previous filler treatment', pt: 'Sem preenchimentos prévios'}],
+    impl: [{es: 'Menor complejidad técnica prevista', en: 'Lower anticipated technical complexity', pt: 'Menor complexidade técnica prevista'}, {es: 'Enfoque volumétrico estándar', en: 'Standard volumetric approach', pt: 'Abordagem volumétrica padrão'}, {es: 'Posiblemente menor riesgo de migración o irregularidades', en: 'Potentially lower risk of migration or irregularities', pt: 'Possivelmente menor risco de migração ou irregularidades'}, {es: 'Suele bastar una sesión', en: 'Usually suitable for single-session correction', pt: 'Costuma bastar uma sessão'}]},
+  II: {nombre: {es: 'Grado II · complejidad moderada', en: 'Grade II · moderate complexity', pt: 'Grau II · complexidade moderada'}, color: '#C98200',
+    objetivo: {es: 'Restauración estructural y embellecimiento', en: 'Structural restoration and beautification', pt: 'Restauração estrutural e embelezamento'},
+    enfoque: {es: 'Restauración combinada de los compartimentos labiales anteriores y posteriores, con tratamiento selectivo de la región perioral adyacente cuando esté indicado.', en: 'Combined restoration of anterior and posterior lip compartments, with selective treatment of the adjacent perioral region when indicated.', pt: 'Restauração combinada dos compartimentos labiais anteriores e posteriores, com tratamento seletivo da região perioral adjacente quando indicado.'},
+    loc: {es: 'Labios + reborde blanco (labio superior cutáneo)', en: 'Lips + white roll (cutaneous upper lip)', pt: 'Lábios + rebordo branco (lábio superior cutâneo)'},
+    prod: {es: '2 productos: relleno labial + ácido hialurónico para calidad de la piel o biorrevitalización', en: '2 products: lip filler + hyaluronic acid for skin quality or biorevitalization', pt: '2 produtos: preenchimento labial + ácido hialurónico para qualidade da pele ou biorrevitalização'},
+    plano: {es: 'Compartimentos labiales + intradérmico ± subdérmico', en: 'Labial compartments + intradermal ± subdermal', pt: 'Compartimentos labiais + intradérmico ± subdérmico'},
+    tec: {es: 'Aguja o cánula', en: 'Needle or cannula', pt: 'Agulha ou cânula'},
+    clin: [{es: 'Pérdida de volumen leve a moderada (LFS 2–3)', en: 'Mild-to-moderate volume depletion (LFS 2–3)', pt: 'Perda de volume ligeira a moderada (LFS 2–3)'}, {es: 'Pérdida parcial de definición del borde del bermellón y del contorno', en: 'Partial loss of vermilion border and contour definition', pt: 'Perda parcial de definição do bordo do vermelhão e do contorno'}, {es: 'Asimetría leve de forma, volumen o proyección', en: 'Mild asymmetry affecting shape, volume or projection', pt: 'Assimetria ligeira de forma, volume ou projeção'}, {es: 'Signos tempranos de envejecimiento perioral (arrugas finas, desinflado)', en: 'Early perioral ageing signs (fine rhytids, deflation)', pt: 'Sinais precoces de envelhecimento perioral (rugas finas, desinsuflação)'}, {es: 'Hiperactividad moderada del orbicular', en: 'Moderate orbicularis oris hyperactivity', pt: 'Hiperatividade moderada do orbicular'}, {es: 'Rellenos previos sin migración, nódulos ni distorsión', en: 'Previous filler without significant migration, nodules or distortion', pt: 'Preenchimentos prévios sem migração, nódulos nem distorção'}],
+    impl: [{es: 'Valoración estructural completa antes de volumizar', en: 'Comprehensive structural assessment before volumization', pt: 'Avaliação estrutural completa antes de volumizar'}, {es: 'Restauración del contorno combinada con soporte', en: 'Combined contour restoration and support strategies', pt: 'Restauração do contorno combinada com suporte'}, {es: 'Variabilidad moderada de resultados', en: 'Moderate variability in outcomes', pt: 'Variabilidade moderada de resultados'}, {es: 'Puede requerir tratamiento por etapas', en: 'May require staged treatment', pt: 'Pode requerer tratamento por etapas'}]},
+  III: {nombre: {es: 'Grado III · complejidad alta', en: 'Grade III · high complexity', pt: 'Grau III · complexidade alta'}, color: '#C9441F',
+    objetivo: {es: 'Reconstrucción estructural y corrección', en: 'Structural reconstruction and correction', pt: 'Reconstrução estrutural e correção'},
+    enfoque: {es: 'Rehabilitación integral labial y perioral, a menudo por etapas, multicapa y con tratamientos correctores.', en: 'Comprehensive lip and perioral rehabilitation, frequently requiring staged, multilayer and corrective treatment strategies.', pt: 'Reabilitação integral labial e perioral, muitas vezes por etapas, multicamada e com tratamentos corretivos.'},
+    loc: {es: 'Labios + área perioral + estructuras adyacentes (surco nasolabial de soporte y líneas de marioneta)', en: 'Lips + perioral area + adjacent structures (nasolabial support groove and marionette lines)', pt: 'Lábios + área perioral + estruturas adjacentes (sulco nasolabial de suporte e linhas de marioneta)'},
+    prod: {es: '3 productos: relleno estructural + producto de calidad de la piel + relleno volumizador (cuando esté indicado)', en: '3 products: structural HA filler + skin quality product + volumizing filler (when indicated)', pt: '3 produtos: preenchimento estrutural + produto de qualidade da pele + preenchimento volumizador (quando indicado)'},
+    plano: {es: 'Compartimentos labiales + intradérmico + subdérmico (multicapa)', en: 'Labial compartments + intradermal + subdermal (multilayer approach)', pt: 'Compartimentos labiais + intradérmico + subdérmico (multicamada)'},
+    tec: {es: 'Aguja y cánula combinadas según indicación; valorar complicaciones de rellenos previos y la hialuronidasa antes de corregir', en: 'Needle + cannula combined as indicated; assess previous filler-related complications and consider hyaluronidase before correction', pt: 'Agulha e cânula combinadas conforme indicação; avaliar complicações de preenchimentos prévios e a hialuronidase antes de corrigir'},
+    clin: [{es: 'Pérdida de volumen grave y/o arquitectura distorsionada (LFS 1)', en: 'Severe volume depletion and/or distorted lip architecture (LFS 1)', pt: 'Perda de volume grave e/ou arquitetura distorcida (LFS 1)'}, {es: 'Borde del bermellón mal definido o ausente', en: 'Poorly defined or absent vermilion border', pt: 'Bordo do vermelhão mal definido ou ausente'}, {es: 'Asimetría marcada y/o deformidad por cicatrices', en: 'Marked asymmetry and/or scar-related deformity', pt: 'Assimetria marcada e/ou deformidade por cicatrizes'}, {es: 'Envejecimiento perioral avanzado', en: 'Advanced perioral ageing', pt: 'Envelhecimento perioral avançado'}, {es: 'Mucosa de peor calidad y menos elástica; orbicular hiperdinámico', en: 'Reduced mucosal quality and elasticity; hyperdynamic orbicularis oris', pt: 'Mucosa de pior qualidade e menos elástica; orbicular hiperdinâmico'}, {es: 'Antecedente de migración, nódulos u otras complicaciones', en: 'History of migrated filler, nodules or other complications', pt: 'Antecedente de migração, nódulos ou outras complicações'}],
+    impl: [{es: 'Previsibilidad posiblemente menor', en: 'Potentially reduced predictability', pt: 'Previsibilidade possivelmente menor'}, {es: 'Posible mayor riesgo de irregularidades, desplazamiento y migración', en: 'Potentially increased risk of irregularities, displacement and migration', pt: 'Possível maior risco de irregularidades, deslocamento e migração'}, {es: 'A menudo hay que corregir alteraciones previas antes de volumizar', en: 'Frequent need to correct pre-existing abnormalities before volumization', pt: 'Muitas vezes é preciso corrigir alterações prévias antes de volumizar'}, {es: 'Suelen hacer falta técnicas multicapa y varias sesiones', en: 'Multilayer techniques and staged protocols are often required', pt: 'Costumam ser necessárias técnicas multicamada e várias sessões'}, {es: 'Requiere dominio de aguja y cánula, y del uso de hialuronidasa', en: 'Requires proficiency with needle and cannula, and with hyaluronidase', pt: 'Requer domínio de agulha e cânula, e do uso de hialuronidase'}]}
+};
 
 /* ══ LabIA · lógica pura (sin DOM): geometría, medidas, propuestas calculadas, concordancia y cara sintética.
       Se prueba en Node (tests/nucleo_test.js). Todas las medidas salen de aquí; la IA nunca calcula. ══ */
@@ -2408,11 +2559,27 @@ function labioM(P, E) {
   return {ang: r2(ang, 1), grado: ang <= 15 ? 'I' : ang <= 25 ? 'II' : 'III'};
 }
 
+/* Lip Complexity Classification: grado de cada dominio y grado final = el del dominio más complejo (Caride Miana, 2026).
+   Con dominios sin valorar, el grado es provisional: es el mínimo posible, porque un dominio pendiente solo puede subirlo. */
+const _ROM = ['I', 'II', 'III'];
+function gradoDominio(id, val) {
+  if (val == null || val === '') return null;
+  if (id === 'lfs') { const n = +val; return n >= 4 ? 'I' : n >= 2 ? 'II' : n === 1 ? 'III' : null; }
+  return _ROM.includes(val) ? val : null;
+}
+function lccGrado(C) {
+  const dom = {}; LCC_DOM.forEach(id => dom[id] = gradoDominio(id, (C || {})[id]));
+  const vals = LCC_DOM.filter(id => dom[id]), faltan = LCC_DOM.filter(id => !dom[id]);
+  if (!vals.length) return {dom, global: null, determinantes: [], faltan, provisional: true};
+  const max = Math.max(...vals.map(id => _ROM.indexOf(dom[id]))), global = _ROM[max];
+  return {dom, global, determinantes: vals.filter(id => _ROM.indexOf(dom[id]) === max), faltan, provisional: faltan.length > 0 && max < 2};
+}
 /* Código compacto de la ficha */
 function codigoFicha(C, M) {
-  const v = k => C[k] ?? '–';
+  const v = k => C[k] ?? '–', g = lccGrado(C);
   const ratio = M && M.ratio ? ` · 1:${String(M.ratio).replace('.', LANG === 'en' ? '.' : ',')}` : '';
-  return `V${v('volS')}/${v('volI')} · LCT ${v('lctS')}${v('lctI')} · P F${v('pF')} S${v('pS')} · Mf ${v('morf')} · Com ${v('com')} · M ${v('mlab')}${ratio}`;
+  const lcc = g.global ? `LCC ${g.global}${g.provisional ? '?' : ''}` : 'LCC –';
+  return `${lcc} · LFS ${v('lfs')} · V${v('volS')}/${v('volI')} · LCT ${v('lctS')}${v('lctI')} · P F${v('pF')} S${v('pS')} · Mf ${v('morf')} · Com ${v('com')} · M ${v('mlab')}${ratio}`;
 }
 
 /* ── Concordancia ── */
@@ -2446,12 +2613,14 @@ function comparaVisitas(a, b) {
   const grados = EJES.filter(e => e.ord && e.id !== 'mlab').map(e => {
     const x = a.clas?.[e.id], y = b.clas?.[e.id], o = ordinal(e);
     const d = (o.includes(x) && o.includes(y)) ? o.indexOf(y) - o.indexOf(x) : null;
-    return {id: e.id, antes: x ?? null, despues: y ?? null, d, relevante: (e.grupo === 'vol' && d != null && Math.abs(d) >= 1)};
+    return {id: e.id, antes: x ?? null, despues: y ?? null, d, relevante: ((e.grupo === 'vol' || e.id === 'lfs') && d != null && Math.abs(d) >= 1)};
   });
+  const la = lccGrado(a.clas), lb = lccGrado(b.clas);
+  const lcc = {antes: la.global, despues: lb.global, d: (la.global && lb.global) ? _ROM.indexOf(lb.global) - _ROM.indexOf(la.global) : null};
   const Ma = medidas(a.puntos || {}, a.cal).M || {}, Mb = medidas(b.puntos || {}, b.cal).M || {};
   const lins = ['uvh', 'lvh', 'altLabios', 'ancho', 'filtrum'].map(k => ({id: k, antes: Ma[k]?.mm ?? null, despues: Mb[k]?.mm ?? null, d: (Ma[k]?.mm != null && Mb[k]?.mm != null) ? r2(Mb[k].mm - Ma[k].mm, 1) : null}));
   const razones = ['ratio', 'vermFiltrum', 'angD', 'angI', 'asimAncho'].map(k => ({id: k, antes: Ma[k] ?? null, despues: Mb[k] ?? null, d: (Ma[k] != null && Mb[k] != null) ? r2(Mb[k] - Ma[k], 2) : null}));
-  return {grados, lins, razones, calAmbas: !!(Ma.escala && Mb.escala)};
+  return {lcc, grados, lins, razones, calAmbas: !!(Ma.escala && Mb.escala)};
 }
 
 /* ── Cara sintética (ejemplo y pruebas): SVG con puntos y regla conocidos ── */
@@ -2501,6 +2670,7 @@ const HUBS = ['Concordancia', 'Evidencia'];
 const NAV = [['Nueva visita', 'Prueba el ejemplo: no necesita clave ni foto.'], ['Siguiente: puntos', 'Sube una foto frontal para continuar.'], ['Siguiente: medidas', 'Detecta o coloca los puntos y revisa cada uno.'], ['Siguiente: clasificación', 'Revisa los avisos antes de seguir.'], ['Siguiente: informe', 'Elige un grado en cada eje que quieras registrar.'], ['Volver al inicio', 'Descarga el informe o compáralo con otra visita.'], ['Volver al inicio', 'Prepara, clasifica y compara sets de casos.'], ['Volver al inicio', 'Fuentes con DOI de cada escala y de la anatomía vascular.']];
 const RENDER = {0: pintaInicio, 1: pintaFoto, 2: pintaPuntos, 3: pintaMedidas, 4: pintaClas, 5: pintaInforme, 6: pintaConc, 7: pintaEv};
 const GLOS = [
+  ['Lip Complexity Classification (LCC)', 'Marco de la Dra. Caride (2026): cinco dominios (volumen relativo, forma y simetría, envejecimiento, calidad del tejido y tratamientos previos) y tres grados de complejidad. El grado final es el del dominio más complejo. Es un marco conceptual aún sin validar: LabIA sirve también para estudiar su concordancia.'],
   ['¿Qué hace LabIA?', 'Mide los labios sobre una foto frontal y te acompaña por las clasificaciones labiales publicadas. Las medidas las calcula el código; los grados los decides tú.'],
   ['Ejes, no una sola etiqueta', 'Volumen, tubérculos (LCT), envejecimiento (Penna y morfotipos), comisuras (Jeong) y labio en M. Cada eje tiene su propia evidencia, que ves junto a la escala.'],
   ['Detección automática', 'Usa MediaPipe Face Mesh dentro de tu navegador: la foto no sale. La primera vez descarga unos 10 MB. No está validada para medición clínica: revisa y corrige cada punto.'],
@@ -2517,8 +2687,10 @@ let ENVIO_OK = false;
 const V = () => S.visitas.find(v => v.id === S.actual) || null;
 const fmt = (x, d = 1) => x == null || !isFinite(x) ? '–' : Number(x).toLocaleString(locale(), {minimumFractionDigits: d, maximumFractionDigits: d});
 const hoy = () => new Date().toISOString().slice(0, 10);
+/* LabIA v1 numeraba el volumen de 0 a 4; v2 usa 1–5 como la LCC */
+function migraV1(v) { if (v.escVol === 2) return; ['volS', 'volI'].forEach(k => { if (v.clas && /^[0-4]$/.test(v.clas[k] ?? '')) v.clas[k] = String(+v.clas[k] + 1); }); v.escVol = 2; }
 function nuevaVisita(extra = {}) {
-  const v = {id: uid('v'), cod: '', fecha: hoy(), momento: 'basal', objetivo: '', cons: false, img: null, W: 0, H: 0, puntos: {}, src: {}, cal: {tipo: 'iris', mm: 20}, clas: {}, csrc: {}, faceq: null, gais: '', notas: '', ia: null, iaInf: null, prev: '', ...extra};
+  const v = {id: uid('v'), escVol: 2, cod: '', fecha: hoy(), momento: 'basal', objetivo: '', cons: false, img: null, W: 0, H: 0, puntos: {}, src: {}, cal: {tipo: 'iris', mm: 20}, clas: {}, csrc: {}, faceq: null, gais: '', notas: '', ia: null, iaInf: null, prev: '', ...extra};
   S.visitas.push(v); S.actual = v.id; return v;
 }
 /* ── imágenes ── */
@@ -2549,8 +2721,8 @@ async function recorteBoca(v, maxW = 768) { const c = cajaBoca(v); return c ? re
 async function aplicaEjemplo() {
   S.visitas = S.visitas.filter(v => !v.ej);
   const mk = async (o, extra) => { const c = caraSintetica(o), r = await reduceA(svgUrl(c.svg), 1100, 0.92); const v = nuevaVisita({ej: true, cod: 'EJEMPLO-01', img: r.url, W: r.W, H: r.H, puntos: JSON.parse(JSON.stringify(c.puntos)), cal: {tipo: 'regla', mm: 20}, cons: true, ...extra}); PUNTOS.forEach(p => { if (v.puntos[p.id]) v.src[p.id] = 'manual'; }); return v; };
-  const a = await mk({uvh: 5.2, ratio: 1.3, comis: -0.6}, {fecha: '2026-10-02', momento: 'basal', objetivo: t('ej.objetivo'), clas: {volS: '1', volI: '2', lctS: '2', lctI: 'B', pF: '1', pS: '1', morf: 'U', mlab: '0'}, faceq: 52});
-  const b = await mk({uvh: 6.6, ratio: 1.35, comis: -0.2}, {fecha: '2026-11-13', momento: 'seg', objetivo: t('ej.objetivo'), clas: {volS: '2', volI: '2', lctS: '2', lctI: 'B', pF: '1', pS: '1', morf: 'U', mlab: '0'}, faceq: 71, gais: '1'});
+  const a = await mk({uvh: 5.2, ratio: 1.3, comis: -0.6}, {fecha: '2026-10-02', momento: 'basal', objetivo: t('ej.objetivo'), clas: {lfs: '2', lccForma: 'I', lccEnv: 'I', lccTejido: 'I', lccPrev: 'I', volS: '2', volI: '3', lctS: '2', lctI: 'B', pF: '1', pS: '1', morf: 'U', mlab: '0'}, faceq: 52});
+  const b = await mk({uvh: 6.6, ratio: 1.35, comis: -0.2}, {fecha: '2026-11-13', momento: 'seg', objetivo: t('ej.objetivo'), clas: {lfs: '3', lccForma: 'I', lccEnv: 'I', lccTejido: 'I', lccPrev: 'II', volS: '3', volI: '3', lctS: '2', lctI: 'B', pF: '1', pS: '1', morf: 'U', mlab: '0'}, faceq: 71, gais: '1'});
   [a, b].forEach(v => { const j = medidas(v.puntos, v.cal).M.jeong; if (j && j.tipo) { v.clas.com = j.tipo; v.csrc.com = 'calc'; } Object.keys(v.clas).forEach(k => v.csrc[k] = v.csrc[k] || 'clin'); });
   b.prev = a.id; S.actual = b.id;
 }
@@ -2599,7 +2771,7 @@ $('fFoto').onchange = e => { cargaFoto(e.target.files[0]); e.target.value = ''; 
 $('btnExpTodo').onclick = () => dl(`labia_visitas_${hoy()}.json`, JSON.stringify({formato: 'labia-visitas/1', app: APP_NAME, exportado: new Date().toISOString(), visitas: S.visitas.filter(v => !v.ej)}), 'application/json');
 $('fImpTodo').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const j = JSON.parse(await leeTexto(f)); const vs = j.formato === 'labia-visitas/1' ? j.visitas : j.formato === 'labia-visita/1' ? [j.visita] : null; if (!vs) throw new Error(t('El fichero no es una exportación de LabIA')); let n = 0; vs.forEach(v => { if (v && v.id && !S.visitas.some(x => x.id === v.id)) { S.visitas.push(v); n++; } }); await guardaYa(); pintaFoto(); toast(t('{0} visita(s) importada(s)', n)); }
+  try { const j = JSON.parse(await leeTexto(f)); const vs = j.formato === 'labia-visitas/1' ? j.visitas : j.formato === 'labia-visita/1' ? [j.visita] : null; if (!vs) throw new Error(t('El fichero no es una exportación de LabIA')); let n = 0; vs.forEach(v => { if (v && v.id && !S.visitas.some(x => x.id === v.id)) { migraV1(v); S.visitas.push(v); n++; } }); await guardaYa(); pintaFoto(); toast(t('{0} visita(s) importada(s)', n)); }
   catch (err) { toast(err.message, 6000); }
 };
 
@@ -2780,31 +2952,61 @@ function vizRatio(r) {
 }
 
 /* ── 4 · clasificación ── */
-const NIVEL = {alta: 'Evidencia sólida', media: 'Evidencia moderada', baja: 'Evidencia preliminar'};
+const NIVEL = {alta: 'Evidencia sólida', media: 'Evidencia moderada', baja: 'Evidencia preliminar', conceptual: 'Marco conceptual sin validar'};
+const ORIGEN = {clin: 'clínico', calc: 'propuesta del código aceptada', ia: 'propuesta de la IA aceptada'};
+/* tarjeta de un eje (escala) con sus opciones; extra = html de apoyo bajo la cabecera */
+function tarjetaEje(e, v, prop, extra = '') {
+  const ref = REFS[e.ref], val = v.clas[e.id], ia = v.ia && v.ia.val ? v.ia.val[e.id] : null;
+  return `<div class="card ql-eje${e.grupo === 'lcc' ? ' ql-eje-lcc' : ''}"><div class="ql-eje-h"><h3 class="ql-h3">${esc(L(e.n))}</h3>${e.grupo !== 'lcc' ? `<span class="fa-chip ql-nv-${ref.nivel}">${esc(t(NIVEL[ref.nivel]))}</span>` : ''}${e.calc ? `<span class="fa-chip">${esc(t('calculada'))}</span>` : ''}${val != null ? `<span class="fa-chip ok">${esc(t('origen: {0}', t(ORIGEN[v.csrc[e.id]] || 'clínico')))}</span>` : ''}${e.grupo === 'lcc' && val != null ? `<span class="ql-dg ql-dg-${gradoDominio(e.id, val)}">${esc(gradoDominio(e.id, val))}</span>` : ''}</div>
+    ${extra}${prop[e.id] ? `<p class="help">${esc(t('Propuesta del código: {0}', prop[e.id]))}</p>` : ''}
+    <div class="ql-ops" role="group" aria-label="${esc(L(e.n))}">${e.ops.map(o => `<button type="button" class="ql-op" data-eje="${e.id}" data-v="${esc(o[0])}" aria-pressed="${val === o[0]}"><b>${esc(L(o[1]))}</b><span>${esc(L(o[2]))}</span>${ia === o[0] ? `<em class="ql-ia">${esc(t('IA'))}</em>` : ''}${prop[e.id] === o[0] ? `<em class="ql-cod">${esc(t('código'))}</em>` : ''}</button>`).join('')}</div>
+    ${e.grupo !== 'lcc' ? `<details class="ql-det"><summary>${esc(t('Evidencia y fuente'))}</summary><p>${esc(L(ref.ev))}</p><p class="help">${esc(ref.c)} ${ref.doi ? `<a href="https://doi.org/${ref.doi}" target="_blank" rel="noopener">doi:${esc(ref.doi)}</a>` : ''}</p></details>` : ''}
+    ${val != null ? `<button type="button" class="btn btn-ghost btn-sm" data-quita="${e.id}">${esc(t('Quitar el grado'))}</button>` : ''}</div>`;
+}
+/* apoyo de cada dominio LCC: lo que miden los puntos o dicen las escalas descriptivas; nada se convierte en grado sin el clínico */
+function apoyoLCC(id, v, M) {
+  const fila = (n, x) => `<li>${esc(n)}: <b>${esc(x)}</b></li>`, lista = it => `<div class="ql-apoyo"><ul>${it.join('')}</ul></div>`, et = (k) => v.clas[k] != null ? v.clas[k] + ' · ' + etiquetaGrado(k, v.clas[k]) : '–';
+  if (id === 'lfs') { const it = []; if (M) { it.push(fila(t('Bermellón superior'), valor(M, 'uvh', 'lin')), fila(t('Bermellón inferior'), valor(M, 'lvh', 'lin')), fila(t('Razón superior : inferior'), M.ratio != null ? '1 : ' + fmt(M.ratio, 2) : '–')); } it.push(fila(t('Volumen del labio superior'), et('volS')), fila(t('Volumen del labio inferior'), et('volI'))); return lista(it); }
+  if (id === 'lccForma') { const it = M ? [fila(t('Asimetría de las hemibocas (derecha − izquierda)'), valor(M, 'asimAncho', 'pct')), fila(t('Diferencia de altura de las comisuras (+ = la izquierda más baja)'), valor(M, 'difComis', 'lin')), fila(t('Diferencia de altura de los picos (+ = el izquierdo más bajo)'), valor(M, 'difPicos', 'lin')), fila(t('Desviación de Ls respecto a la línea media (+ = hacia la izquierda)'), valor(M, 'desvLs', 'lin'))] : []; it.push(fila(t('Envejecimiento: superficie (Penna)'), et('pS')), fila(t('Labio en M'), et('mlab'))); return lista(it) + `<p class="help">${esc(t('Las medidas no tienen umbrales validados para la LCC: úsalas como apoyo de tu juicio.'))}</p>`; }
+  if (id === 'lccEnv') return lista([fila(t('Envejecimiento: forma (Penna)'), et('pF')), fila(t('Envejecimiento: superficie (Penna)'), et('pS')), fila(t('Morfotipo de envejecimiento'), et('morf'))]) + `<p class="help">${esc(t('La LCC propone que los morfotipos de envejecimiento informen este dominio; la correspondencia no está validada.'))}</p>`;
+  if (id === 'lccTejido') return `<p class="help">${esc(t('Se valora en la exploración: hidratación y elasticidad de la mucosa y actividad del orbicular en dinámica. No se puede medir en una foto.'))}</p>`;
+  if (id === 'lccPrev') return `<p class="help">${esc(t('Se valora en la anamnesis y la palpación: rellenos previos, migración del producto y nódulos.'))}</p>`;
+  return '';
+}
+/* propuesta de volumen relativo: media de los grados superior e inferior, redondeada hacia abajo (lo prudente: menos volumen, más complejidad) */
+const propLFS = v => (v.clas.volS != null && v.clas.volI != null) ? String(Math.floor((+v.clas.volS + +v.clas.volI) / 2)) : null;
+function cabeceraLCC(g) {
+  const G = g.global ? LCC_GRADOS[g.global] : null, nom = id => L(EJE[id].n).replace(/^LCC · /, '');
+  return `<div class="ql-lcc-h"><div><h3 style="margin:0">Lip Complexity Classification (LCC)</h3><p class="help">${esc(t('Cinco dominios; el grado final es el del dominio más complejo. Marco conceptual publicado por la Dra. Caride en 2026, aún sin validar.'))}</p>
+    ${g.global ? `<p class="ql-lcc-det">${esc(t('Lo determina: {0}', g.determinantes.map(nom).join(', ')))}</p>` : ''}${g.faltan.length ? `<p class="help">${esc(t('Pendientes: {0}', g.faltan.map(nom).join(', ')))}${g.provisional ? ' — ' + esc(t('el grado puede subir al valorarlos')) : ''}</p>` : ''}</div>
+    <div class="ql-lccbadge" style="--c:${G ? G.color : '#7C93AC'}"><b>${esc(g.global || '–')}</b><small>${esc(g.global ? (g.provisional ? t('provisional') : t('grado final')) : t('sin valorar'))}</small></div></div>`;
+}
+function panelGrado(gr) {
+  const G = LCC_GRADOS[gr], fila = (n, x) => `<tr><th>${esc(n)}</th><td>${esc(L(x))}</td></tr>`;
+  return `<div class="ql-lccg" style="--c:${G.color}"><h4>${esc(L(G.nombre))}</h4><div class="table-wrap"><table><tbody>${fila(t('Objetivo principal'), G.objetivo)}${fila(t('Enfoque terapéutico'), G.enfoque)}${fila(t('Localización'), G.loc)}${fila(t('Perfil de producto'), G.prod)}${fila(t('Plano de inyección'), G.plano)}${fila(t('Técnica'), G.tec)}</tbody></table></div>
+    <details class="ql-det"><summary>${esc(t('Características clínicas e implicaciones técnicas'))}</summary><div class="ql-2col"><ul>${G.clin.map(x => `<li>${esc(L(x))}</li>`).join('')}</ul><ul>${G.impl.map(x => `<li>${esc(L(x))}</li>`).join('')}</ul></div></details>
+    <p class="aviso">${esc(t('Orientación ilustrativa y educativa de la LCC (tablas 1 y 3), no un protocolo: producto, plano, técnica y volumen se individualizan según la anatomía, los antecedentes, la calidad del tejido y los objetivos del paciente. La asociación entre grado y estrategia no está validada.'))}</p>
+    <p class="help">${esc(REFS.lcc.c)} <a href="https://doi.org/${REFS.lcc.doi}" target="_blank" rel="noopener">doi:${REFS.lcc.doi}</a></p></div>`;
+}
 async function pintaClas() {
-  const v = V(); if (!v) { $('ejesBox').innerHTML = `<p class="empty">${esc(t('Abre o crea una visita.'))}</p>`; return; }
+  const v = V(); if (!v) { $('lccBox').innerHTML = ''; $('ejesBox').innerHTML = `<p class="empty">${esc(t('Abre o crea una visita.'))}</p>`; return; }
   const M = v.img ? medidas(v.puntos, v.cal).M : null;
   $('clasCode').textContent = codigoFicha(v.clas, M);
   const rb = v.img ? await recorteBoca(v, 420) : null; $('clasImg').innerHTML = rb ? `<img src="${rb}" alt="${esc(t('Recorte de la boca'))}">` : `<p class="empty">${esc(t('Sin puntos de la boca'))}</p>`;
-  const prop = {com: M && M.jeong ? M.jeong.tipo : null, mlab: M && M.mlab ? M.mlab.grado : null};
-  $('ejesBox').innerHTML = EJES.map(e => {
-    const ref = REFS[e.ref], val = v.clas[e.id], ia = v.ia && v.ia.val ? v.ia.val[e.id] : null;
-    return `<div class="card ql-eje"><div class="ql-eje-h"><h3 class="ql-h3">${esc(L(e.n))}</h3><span class="fa-chip ql-nv-${ref.nivel}">${esc(t(NIVEL[ref.nivel]))}</span>${e.calc ? `<span class="fa-chip">${esc(t('calculada'))}</span>` : ''}${val != null ? `<span class="fa-chip ok">${esc(t('origen: {0}', t(ORIGEN[v.csrc[e.id]] || 'clínico')))}</span>` : ''}</div>
-      ${prop[e.id] ? `<p class="help">${esc(t('Propuesta del código: {0}', prop[e.id]))}</p>` : ''}
-      <div class="ql-ops" role="group" aria-label="${esc(L(e.n))}">${e.ops.map(o => `<button type="button" class="ql-op" data-eje="${e.id}" data-v="${esc(o[0])}" aria-pressed="${val === o[0]}"><b>${esc(L(o[1]))}</b><span>${esc(L(o[2]))}</span>${ia === o[0] ? `<em class="ql-ia">${esc(t('IA'))}</em>` : ''}${prop[e.id] === o[0] ? `<em class="ql-cod">${esc(t('código'))}</em>` : ''}</button>`).join('')}</div>
-      <details class="ql-det"><summary>${esc(t('Evidencia y fuente'))}</summary><p>${esc(L(ref.ev))}</p><p class="help">${esc(ref.c)} ${ref.doi ? `<a href="https://doi.org/${ref.doi}" target="_blank" rel="noopener">doi:${esc(ref.doi)}</a>` : ''}</p></details>
-      ${val != null ? `<button type="button" class="btn btn-ghost btn-sm" data-quita="${e.id}">${esc(t('Quitar el grado'))}</button>` : ''}</div>`;
-  }).join('');
+  const prop = {com: M && M.jeong ? M.jeong.tipo : null, mlab: M && M.mlab ? M.mlab.grado : null, lfs: propLFS(v)};
+  const g = lccGrado(v.clas);
+  $('lccBox').innerHTML = `<div class="card ql-lcc">${cabeceraLCC(g)}</div>` + LCC_DOM.map(id => tarjetaEje(EJE[id], v, prop, apoyoLCC(id, v, M))).join('') + (g.global ? `<div class="card">${panelGrado(g.global)}</div>` : '');
+  $('ejesBox').innerHTML = EJES.filter(e => e.grupo !== 'lcc').map(e => tarjetaEje(e, v, prop)).join('');
   $('vFaceq').value = v.faceq ?? ''; $('vNotas').value = v.notas || '';
   pintaIAclas();
 }
-const ORIGEN = {clin: 'clínico', calc: 'propuesta del código aceptada', ia: 'propuesta de la IA aceptada'};
-$('ejesBox').addEventListener('click', e => {
+function clicEje(e) {
   const v = V(); if (!v) return; const o = e.target.closest('[data-eje]'), q = e.target.closest('[data-quita]');
   if (o) { v.clas[o.dataset.eje] = o.dataset.v; v.csrc[o.dataset.eje] = 'clin'; }
   if (q) { delete v.clas[q.dataset.quita]; delete v.csrc[q.dataset.quita]; }
   if (o || q) { const y = scrollY; guarda(); pintaClas().then(() => scrollTo(0, y)); }
-});
+}
+$('ejesBox').addEventListener('click', clicEje); $('lccBox').addEventListener('click', clicEje);
 $('vFaceq').oninput = e => { const v = V(); const n = e.target.value === '' ? null : Math.max(0, Math.min(100, +e.target.value)); v.faceq = n; guarda(); };
 $('vNotas').oninput = e => { const v = V(); v.notas = e.target.value; guarda(); };
 
@@ -2824,11 +3026,11 @@ $('envioOk').onchange = () => { $('envioSi').disabled = !$('envioOk').checked; }
 $('envioSi').onclick = () => cierraEnvio(true); $('envioNo').onclick = () => cierraEnvio(false);
 
 /* segunda opinión de la IA: vocabulario controlado; lo que no está en la escala se descarta */
-const EJES_IA = ['volS', 'volI', 'lctS', 'lctI', 'pF', 'pS', 'morf'];
+const EJES_IA = ['lfs', 'lccForma', 'lccEnv', 'volS', 'volI', 'lctS', 'lctI', 'pF', 'pS', 'morf'];
 const PROMPT_CLAS = () => `Valora la imagen de unos labios (recorte frontal de la boca, sin ojos) según estas escalas. Para cada eje elige SOLO uno de los valores permitidos o null si no se puede valorar en esta imagen (por ejemplo, la forma de Penna depende de los incisivos y del perfil).
 ${EJES_IA.map(id => { const e = EJE[id]; return `- ${id} (${e.n.es}): ${e.ops.map(o => `"${o[0]}" = ${o[1].es}: ${o[2].es}`).join('; ')}`; }).join('\n')}
 Devuelve SOLO este JSON:
-{"volS":"…","volI":"…","lctS":"…","lctI":"…","pF":"…","pS":"…","morf":"…","motivos":{"volS":"una frase sobre lo que se ve", "…":"…"},"no_evaluable":["ids de los ejes que no se pueden valorar"]}
+{"lfs":"…","lccForma":"…","lccEnv":"…","volS":"…","volI":"…","lctS":"…","lctI":"…","pF":"…","pS":"…","morf":"…","motivos":{"volS":"una frase sobre lo que se ve", "…":"…"},"no_evaluable":["ids de los ejes que no se pueden valorar"]}
 No des diagnósticos, tratamientos, productos ni volúmenes. Describe solo lo que se ve.
 ${INSTR_IDIOMA()}`;
 function procesaIAclas(raw) {
@@ -2860,12 +3062,16 @@ $('iaClasRes').addEventListener('click', e => { const b = e.target.closest('[dat
 
 /* ── 5 · informe ── */
 function etiquetaGrado(id, val) { const o = EJE[id].ops.find(x => x[0] === val); return o ? L(o[1]) : val; }
+const gradoTxt = (id, val) => { const l = etiquetaGrado(id, val); return l.startsWith(val + ' ') ? l : val + ' · ' + l; };
 function pintaInforme() {
   const v = V(); if (!v) { $('infFicha').innerHTML = `<p class="empty">${esc(t('Abre o crea una visita.'))}</p>`; return; }
   const M = v.img ? medidas(v.puntos, v.cal).M : null;
-  $('infFicha').innerHTML = `<h3>${esc(t('Ficha'))}</h3><p class="ql-code">${esc(codigoFicha(v.clas, M))}</p>
+  const g = lccGrado(v.clas);
+  $('infFicha').innerHTML = `<div class="ql-lcc">${cabeceraLCC(g)}</div><div class="table-wrap"><table><thead><tr><th>${esc(t('Dominio LCC'))}</th><th>${esc(t('Valoración'))}</th><th>${esc(t('Grado'))}</th></tr></thead><tbody>${LCC_DOM.map(id => `<tr><td>${esc(L(EJE[id].n).replace(/^LCC · /, ''))}</td><td>${v.clas[id] != null ? esc(etiquetaGrado(id, v.clas[id])) : '–'}</td><td>${g.dom[id] ? `<span class="ql-dg ql-dg-${g.dom[id]}">${g.dom[id]}</span>` : '–'}</td></tr>`).join('')}</tbody></table></div>
+    ${g.global ? panelGrado(g.global) : ''}
+    <h3>${esc(t('Ficha'))}</h3><p class="ql-code">${esc(codigoFicha(v.clas, M))}</p>
     <p class="help">${esc(t('Código {0} · {1} · {2}', v.cod || '—', v.fecha, t(MOM[v.momento] || v.momento)))}${v.ej ? ' · ' + esc(t('ejemplo con cara sintética')) : ''}</p>
-    <div class="table-wrap"><table><thead><tr><th>${esc(t('Eje'))}</th><th>${esc(t('Grado'))}</th><th>${esc(t('Origen'))}</th><th>${esc(t('Evidencia'))}</th></tr></thead><tbody>${EJES.map(e => `<tr><td>${esc(L(e.n))}</td><td>${v.clas[e.id] != null ? `<b>${esc(v.clas[e.id])}</b> · ${esc(etiquetaGrado(e.id, v.clas[e.id]))}` : '–'}</td><td>${v.clas[e.id] != null ? esc(t(ORIGEN[v.csrc[e.id]] || 'clínico')) : ''}</td><td><span class="fa-chip ql-nv-${REFS[e.ref].nivel}">${esc(t(NIVEL[REFS[e.ref].nivel]))}</span></td></tr>`).join('')}</tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>${esc(t('Eje'))}</th><th>${esc(t('Grado'))}</th><th>${esc(t('Origen'))}</th><th>${esc(t('Evidencia'))}</th></tr></thead><tbody>${EJES.map(e => `<tr><td>${esc(L(e.n))}</td><td>${v.clas[e.id] != null ? `<b>${esc(gradoTxt(e.id, v.clas[e.id]))}</b>` : '–'}</td><td>${v.clas[e.id] != null ? esc(t(ORIGEN[v.csrc[e.id]] || 'clínico')) : ''}</td><td><span class="fa-chip ql-nv-${REFS[e.ref].nivel}">${esc(t(NIVEL[REFS[e.ref].nivel]))}</span></td></tr>`).join('')}</tbody></table></div>
     ${M ? `<p class="help">${esc(t('Razón superior:inferior 1:{0} · bermellón superior {1} · inferior {2} · ancho de boca {3}', fmt(M.ratio, 2), valor(M, 'uvh', 'lin'), valor(M, 'lvh', 'lin'), valor(M, 'ancho', 'lin')))}${v.faceq != null ? ' · FACE-Q ' + esc(v.faceq) : ''}</p>` : ''}`;
   const otras = S.visitas.filter(x => x.id !== v.id && x.cod === v.cod && v.cod).sort((a, b) => a.fecha.localeCompare(b.fecha));
   $('selPrev').innerHTML = `<option value="">${esc(t('— Ninguna —'))}</option>` + otras.map(x => `<option value="${x.id}"${x.id === v.prev ? ' selected' : ''}>${esc(x.fecha + ' · ' + t(MOM[x.momento] || x.momento))}</option>`).join('');
@@ -2879,7 +3085,7 @@ function pintaComparacion() {
   const v = V(), a = S.visitas.find(x => x.id === v.prev); if (!a) { $('cmpRes').innerHTML = `<p class="help">${esc(t('Guarda otra visita con el mismo código del paciente para compararlas.'))}</p>`; return; }
   const c = comparaVisitas(a, v), sg = d => d == null ? '–' : (d > 0 ? '+' : '') + fmt(d, d % 1 ? 1 : 0);
   $('cmpRes').innerHTML = `<div class="ql-cmp">${a.img && v.img ? '<div class="ql-cmpimg" id="cmpImgs"></div>' : ''}</div>
-    <div class="table-wrap"><table><thead><tr><th>${esc(t('Eje'))}</th><th>${esc(a.fecha)}</th><th>${esc(v.fecha)}</th><th>${esc(t('Cambio'))}</th></tr></thead><tbody>${c.grados.map(g => `<tr><td>${esc(L(EJE[g.id].n))}</td><td>${esc(g.antes ?? '–')}</td><td>${esc(g.despues ?? '–')}</td><td>${esc(sg(g.d))}${g.relevante ? ` <span class="fa-chip ok">${esc(t('≥1 grado: clínicamente relevante en escalas de volumen validadas'))}</span>` : ''}</td></tr>`).join('')}
+    <div class="table-wrap"><table><thead><tr><th>${esc(t('Eje'))}</th><th>${esc(a.fecha)}</th><th>${esc(v.fecha)}</th><th>${esc(t('Cambio'))}</th></tr></thead><tbody><tr class="ql-act"><td><b>${esc(t('LCC · grado final'))}</b></td><td><b>${esc(c.lcc.antes ?? '–')}</b></td><td><b>${esc(c.lcc.despues ?? '–')}</b></td><td>${esc(sg(c.lcc.d))}</td></tr>${c.grados.map(g => `<tr><td>${esc(L(EJE[g.id].n))}</td><td>${esc(g.antes ?? '–')}</td><td>${esc(g.despues ?? '–')}</td><td>${esc(sg(g.d))}${g.relevante ? ` <span class="fa-chip ok">${esc(t('≥1 grado: clínicamente relevante en escalas de volumen validadas'))}</span>` : ''}</td></tr>`).join('')}
     ${c.lins.map(l => `<tr><td>${esc(t(FILAS.find(f => f[0] === l.id)[1]))}</td><td>${l.antes != null ? fmt(l.antes, 1) + ' mm' : '–'}</td><td>${l.despues != null ? fmt(l.despues, 1) + ' mm' : '–'}</td><td>${l.d != null ? esc(sg(l.d)) + ' mm' : '–'}</td></tr>`).join('')}
     ${c.razones.map(l => `<tr><td>${esc(t(FILAS.find(f => f[0] === l.id)[1]))}</td><td>${l.antes != null ? fmt(l.antes, 2) : '–'}</td><td>${l.despues != null ? fmt(l.despues, 2) : '–'}</td><td>${l.d != null ? esc(sg(l.d)) : '–'}</td></tr>`).join('')}</tbody></table></div>
     ${!c.calAmbas ? `<p class="aviso">${esc(t('Alguna de las dos visitas no está calibrada: compara solo las proporciones y los ángulos.'))}</p>` : `<p class="help">${esc(t('Las diferencias en milímetros solo son fiables si las dos fotos se hicieron igual (distancia, lente, postura y calibración).'))}</p>`}`;
@@ -2890,7 +3096,8 @@ function resumenParaIA(v) {
   const M = v.img ? medidas(v.puntos, v.cal).M : {}; const a = S.visitas.find(x => x.id === v.prev);
   const med = {}; FILAS.forEach(([id, n, tp]) => { const x = M[id]; if (tp === 'lin') { if (x && x.mm != null) med[n] = x.mm + ' mm'; } else if (x != null) med[n] = tp === 'ratio' ? '1:' + x : tp === 'pct' ? x + ' %' : tp === 'deg' ? x + '°' : x; });
   const grados = {}; EJES.forEach(e => { if (v.clas[e.id] != null) grados[e.n.es] = v.clas[e.id] + ' (' + e.ops.find(o => o[0] === v.clas[e.id])[1].es + ')'; });
-  const out = {momento: MOM[v.momento] || v.momento, calibracion: M.escala ? M.escala.tipo : 'sin calibrar', objetivo_del_paciente: scrub(v.objetivo || '').t, medidas: med, grados, faceq_labios: v.faceq};
+  const gl = lccGrado(v.clas);
+  const out = {lcc: gl.global ? {grado_final: gl.global, provisional: gl.provisional, determinado_por: gl.determinantes.map(id => EJE[id].n.es), objetivo_del_grado: LCC_GRADOS[gl.global].objetivo.es} : null, momento: MOM[v.momento] || v.momento, calibracion: M.escala ? M.escala.tipo : 'sin calibrar', objetivo_del_paciente: scrub(v.objetivo || '').t, medidas: med, grados, faceq_labios: v.faceq};
   if (a) { const c = comparaVisitas(a, v); out.comparacion_con_visita_anterior = {grados: Object.fromEntries(c.grados.filter(g => g.d != null).map(g => [EJE[g.id].n.es, g.d])), mm: Object.fromEntries(c.lins.filter(l => l.d != null).map(l => [l.id, l.d])), gais: v.gais || null}; }
   return out;
 }
@@ -2908,7 +3115,7 @@ $('btnIAinf').onclick = async () => {
   const datos = resumenParaIA(v), tx = JSON.stringify(datos, null, 1), n = cuentaPII(v.objetivo || '');
   const prompt = `Redacta el borrador de la valoración labial de esta visita a partir SOLO de estos datos (medidas calculadas por software sobre una foto y grados elegidos por el clínico). Devuelve SOLO este JSON:
 {"resumen":"3-5 frases","hallazgos":["frase"],"a_valorar":["aspectos que el clínico debería explorar en consulta"],"limitaciones":["limitaciones de estos datos"]}
-Reglas: no recomiendes productos, técnicas, volúmenes ni dosis; no inventes datos; si citas una cifra, cópiala tal cual aparece; recuerda que las proporciones «ideales» publicadas no coinciden entre estudios.
+Reglas: si hay grado LCC, explica qué dominio lo determina y su objetivo; no recomiendes productos concretos, volúmenes ni dosis (la orientación por grado ya la muestra la app a partir del artículo); no inventes datos; si citas una cifra, cópiala tal cual aparece; recuerda que las proporciones «ideales» publicadas no coinciden entre estudios.
 ${INSTR_IDIOMA()}
 
 DATOS:
@@ -2928,15 +3135,18 @@ function pintaIAinf() {
 function informeMd(v) {
   const M = v.img ? medidas(v.puntos, v.cal).M : null, a = S.visitas.find(x => x.id === v.prev);
   let md = `## ${t('Visita')}\n| ${t('Código')} | ${t('Fecha')} | ${t('Momento')} | ${t('Calibración')} |\n|---|---|---|---|\n| ${v.cod || '—'} | ${v.fecha} | ${t(MOM[v.momento] || v.momento)} | ${M && M.escala ? t(M.escala.tipo === 'iris' ? 'iris' : 'regla') : t('sin calibrar')} |\n\n`;
-  md += `## ${t('Ficha')}\n${codigoFicha(v.clas, M)}\n\n| ${t('Eje')} | ${t('Grado')} | ${t('Origen')} |\n|---|---|---|\n` + EJES.map(e => `| ${L(e.n)} | ${v.clas[e.id] != null ? v.clas[e.id] + ' · ' + etiquetaGrado(e.id, v.clas[e.id]) : '–'} | ${v.clas[e.id] != null ? t(ORIGEN[v.csrc[e.id]] || 'clínico') : ''} |`).join('\n') + '\n\n';
+  const g = lccGrado(v.clas), G = g.global ? LCC_GRADOS[g.global] : null, nom = id => L(EJE[id].n).replace(/^LCC · /, '');
+  md += `## Lip Complexity Classification (LCC)\n**${g.global ? L(G.nombre) : t('sin valorar')}**${g.global && g.provisional ? ' (' + t('provisional') + ')' : ''}${g.global ? ' — ' + t('Lo determina: {0}', g.determinantes.map(nom).join(', ')) : ''}\n\n| ${t('Dominio LCC')} | ${t('Valoración')} | ${t('Grado')} |\n|---|---|---|\n` + LCC_DOM.map(id => `| ${nom(id)} | ${v.clas[id] != null ? etiquetaGrado(id, v.clas[id]) : '–'} | ${g.dom[id] || '–'} |`).join('\n') + '\n\n';
+  if (G) md += `### ${t('Orientación del marco LCC (tablas 1 y 3)')}\n| | |\n|---|---|\n| ${t('Objetivo principal')} | ${L(G.objetivo)} |\n| ${t('Enfoque terapéutico')} | ${L(G.enfoque)} |\n| ${t('Localización')} | ${L(G.loc)} |\n| ${t('Perfil de producto')} | ${L(G.prod)} |\n| ${t('Plano de inyección')} | ${L(G.plano)} |\n| ${t('Técnica')} | ${L(G.tec)} |\n\n${t('Orientación ilustrativa y educativa de la LCC (tablas 1 y 3), no un protocolo: producto, plano, técnica y volumen se individualizan según la anatomía, los antecedentes, la calidad del tejido y los objetivos del paciente. La asociación entre grado y estrategia no está validada.')}\n\n`;
+  md += `## ${t('Ficha')}\n${codigoFicha(v.clas, M)}\n\n| ${t('Eje')} | ${t('Grado')} | ${t('Origen')} |\n|---|---|---|\n` + EJES.map(e => `| ${L(e.n)} | ${v.clas[e.id] != null ? gradoTxt(e.id, v.clas[e.id]) : '–'} | ${v.clas[e.id] != null ? t(ORIGEN[v.csrc[e.id]] || 'clínico') : ''} |`).join('\n') + '\n\n';
   if (M) md += `## ${t('Medidas')}\n| ${t('Medida')} | ${t('Valor')} |\n|---|---|\n` + FILAS.map(([id, n, tp]) => `| ${t(n)} | ${valor(M, id, tp)} |`).join('\n') + '\n\n';
   if (M && M.jeong) md += `- ${t('Comisuras (Jeong), propuesta del código')}: ${M.jeong.tipo || '–'}${M.jeong.dudoso ? ' (' + t('caso límite') + ')' : ''}\n`;
   if (M && M.mlab) md += `- ${t('Labio en M')}: ${fmt(M.mlab.ang, 1)}° → ${M.mlab.grado}\n`;
   if (v.faceq != null) md += `- FACE-Q (${t('satisfacción con los labios')}): ${v.faceq}\n`;
   if (v.notas) md += `- ${t('Notas clínicas')}: ${v.notas}\n`;
-  if (a) { const c = comparaVisitas(a, v); md += `\n## ${t('Comparación con la visita del {0}', a.fecha)}\n| ${t('Eje o medida')} | ${a.fecha} | ${v.fecha} | ${t('Cambio')} |\n|---|---|---|---|\n` + c.grados.map(g => `| ${L(EJE[g.id].n)} | ${g.antes ?? '–'} | ${g.despues ?? '–'} | ${g.d == null ? '–' : (g.d > 0 ? '+' : '') + g.d}${g.relevante ? ' *' : ''} |`).join('\n') + '\n' + c.lins.map(l => `| ${t(FILAS.find(f => f[0] === l.id)[1])} | ${l.antes ?? '–'} | ${l.despues ?? '–'} | ${l.d ?? '–'} |`).join('\n') + `\n\n${t('* ≥1 grado: clínicamente relevante en escalas de volumen validadas')}\n`; if (v.gais) md += `- GAIS: ${t(GAIS[v.gais])}\n`; }
+  if (a) { const c = comparaVisitas(a, v); md += `\n## ${t('Comparación con la visita del {0}', a.fecha)}\n| ${t('Eje o medida')} | ${a.fecha} | ${v.fecha} | ${t('Cambio')} |\n|---|---|---|---|\n| ${t('LCC · grado final')} | ${c.lcc.antes ?? '–'} | ${c.lcc.despues ?? '–'} | ${c.lcc.d == null ? '–' : (c.lcc.d > 0 ? '+' : '') + c.lcc.d} |\n` + c.grados.map(g => `| ${L(EJE[g.id].n)} | ${g.antes ?? '–'} | ${g.despues ?? '–'} | ${g.d == null ? '–' : (g.d > 0 ? '+' : '') + g.d}${g.relevante ? ' *' : ''} |`).join('\n') + '\n' + c.lins.map(l => `| ${t(FILAS.find(f => f[0] === l.id)[1])} | ${l.antes ?? '–'} | ${l.despues ?? '–'} | ${l.d ?? '–'} |`).join('\n') + `\n\n${t('* ≥1 grado: clínicamente relevante en escalas de volumen validadas')}\n`; if (v.gais) md += `- GAIS: ${t(GAIS[v.gais])}\n`; }
   if (v.iaInf) { const r = v.iaInf; md += `\n## ${t('Borrador de la IA ({0}): revísalo antes de usarlo', r.modelo)}\n${r.resumen}\n` + [...r.hallazgos, ...r.valorar].map(x => '- ' + x).join('\n') + '\n'; }
-  md += `\n## ${t('Seguridad vascular: recuerda')}\n- ${L(REFS.cot20.ev)}\n- ${L(REFS.trz26.ev)}\n\n## ${t('Referencias')}\n` + [...new Set(EJES.map(e => e.ref)), 'cot20', 'trz26', ...(M && M.escala && M.escala.tipo === 'iris' ? ['rufer'] : [])].map(k => `- ${REFS[k].c} ${REFS[k].doi ? 'https://doi.org/' + REFS[k].doi : ''}`).join('\n');
+  md += `\n## ${t('Seguridad vascular: recuerda')}\n- ${L(REFS.cot20.ev)}\n- ${L(REFS.trz26.ev)}\n\n## ${t('Referencias')}\n` + [...new Set(['lcc', ...EJES.map(e => e.ref)]), 'cot20', 'trz26', ...(M && M.escala && M.escala.tipo === 'iris' ? ['rufer'] : [])].map(k => `- ${REFS[k].c} ${REFS[k].doi ? 'https://doi.org/' + REFS[k].doi : ''}`).join('\n');
   return md;
 }
 const GAIS = {'2': 'Mucho mejor', '1': 'Mejor', '0n': 'Sin cambios', '-1': 'Peor', '-2': 'Mucho peor'};
@@ -2949,13 +3159,13 @@ $('btnPng').onclick = async () => {
   PUNTOS.forEach(p => { const q = v.puntos[p.id]; if (!q) return; g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fillStyle = p.c; g.fill(); g.lineWidth = r / 2.5; g.strokeStyle = '#fff'; g.stroke(); g.lineWidth = r; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(ABR[p.id], q.x + r * 1.6, q.y - r * 1.4); g.fillStyle = '#fff'; g.fillText(ABR[p.id], q.x + r * 1.6, q.y - r * 1.4); });
   c.toBlob(b => dl(`labia_${slug(v.cod || 'visita')}_${v.fecha}_puntos.png`, b), 'image/png');
 };
-function filaCsv(v) { const M = v.img ? medidas(v.puntos, v.cal).M : {}; return [v.cod, v.fecha, v.momento, M.escala ? M.escala.tipo : 'no', ...FILAS.map(([id, , tp]) => { const x = M[id]; return tp === 'lin' ? (x && x.mm != null ? x.mm : '') : (x ?? ''); }), M.jeong ? M.jeong.tipo : '', ...EJES.map(e => v.clas[e.id] ?? ''), v.faceq ?? '', v.gais ?? '']; }
-$('btnCsv').onclick = () => { const vs = S.visitas.filter(v => !v.ej || V() === v); dl(`labia_visitas_${hoy()}.csv`, csvDe(['codigo', 'fecha', 'momento', 'calibracion', ...FILAS.map(f => f[0] + (f[2] === 'lin' ? '_mm' : '')), 'jeong_calculado', ...EJES.map(e => e.id), 'faceq', 'gais'], vs.map(filaCsv)), 'text/csv;charset=utf-8'); };
-$('btnJson').onclick = () => { const v = V(); if (!v) return; const conFoto = v.img && confirm(t('¿Incluir la foto en el JSON? Contiene la imagen del paciente.')); const x = {...v}; if (!conFoto) delete x.img; x.medidas = v.img ? medidas(v.puntos, v.cal).M : null; dl(`labia_${slug(v.cod || 'visita')}_${v.fecha}.json`, JSON.stringify({formato: 'labia-visita/1', app: APP_NAME, version: '1.0.0', exportado: new Date().toISOString(), visita: x}, null, 1), 'application/json'); };
+function filaCsv(v) { const M = v.img ? medidas(v.puntos, v.cal).M : {}; return [v.cod, v.fecha, v.momento, M.escala ? M.escala.tipo : 'no', ...FILAS.map(([id, , tp]) => { const x = M[id]; return tp === 'lin' ? (x && x.mm != null ? x.mm : '') : (x ?? ''); }), M.jeong ? M.jeong.tipo : '', lccGrado(v.clas).global ?? '', ...EJES.map(e => v.clas[e.id] ?? ''), v.faceq ?? '', v.gais ?? '']; }
+$('btnCsv').onclick = () => { const vs = S.visitas.filter(v => !v.ej || V() === v); dl(`labia_visitas_${hoy()}.csv`, csvDe(['codigo', 'fecha', 'momento', 'calibracion', ...FILAS.map(f => f[0] + (f[2] === 'lin' ? '_mm' : '')), 'jeong_calculado', 'lcc_grado', ...EJES.map(e => e.id), 'faceq', 'gais'], vs.map(filaCsv)), 'text/csv;charset=utf-8'); };
+$('btnJson').onclick = () => { const v = V(); if (!v) return; const conFoto = v.img && confirm(t('¿Incluir la foto en el JSON? Contiene la imagen del paciente.')); const x = {...v}; if (!conFoto) delete x.img; x.medidas = v.img ? medidas(v.puntos, v.cal).M : null; dl(`labia_${slug(v.cod || 'visita')}_${v.fecha}.json`, JSON.stringify({formato: 'labia-visita/1', app: APP_NAME, version: '2.0.0', exportado: new Date().toISOString(), visita: x}, null, 1), 'application/json'); };
 
 /* ── 6 · concordancia ── */
 const C = () => S.conc;
-const EJES_SET0 = ['volS', 'volI', 'lctS', 'lctI', 'pF', 'pS', 'morf'];
+const EJES_SET0 = ['lfs', 'lccForma', 'lccEnv', 'volS', 'volI', 'lctS', 'lctI'];
 function pintaConc() { $$('#concTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === C().tab)); $('concPrep').hidden = C().tab !== 'prep'; $('concClas').hidden = C().tab !== 'clas'; $('concComp').hidden = C().tab !== 'comp'; ({prep: pintaPrep, clas: pintaClasSet, comp: pintaComp})[C().tab](); }
 $('concTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { C().tab = b.dataset.tab; guarda(); pintaConc(); } });
 function setVacio() { return {formato: 'labia-set/1', id: uid('set'), nombre: '', autor: '', ejes: [...EJES_SET0], casos: []}; }
@@ -2998,8 +3208,10 @@ $('btnRespLimpiar').onclick = () => { C().comp = []; C().refSel = ''; guarda(); 
 $('selRef').onchange = e => { C().refSel = e.target.value; guarda(); pintaComp(); };
 const BANDA = {nd: 'no calculable', pobre: 'pobre', leve: 'leve', aceptable: 'aceptable', moderada: 'moderada', sustancial: 'sustancial', casiperfecta: 'casi perfecta'};
 function calculaComp() {
-  const cs = C().comp, ref = cs.find(x => x.evaluador === C().refSel), otros = cs.filter(x => x !== ref);
-  const ejes = EJES.filter(e => cs.some(x => Object.values(x.resp).some(r => r[e.id] != null)));
+  /* cada respuesta gana el grado LCC final calculado con los dominios que haya valorado esa persona */
+  const cs = C().comp.map(x => ({...x, resp: Object.fromEntries(Object.entries(x.resp).map(([c, r]) => { const g = lccGrado(r).global; return [c, g ? {...r, lccG: g} : r]; }))}));
+  const ref = cs.find(x => x.evaluador === C().refSel), otros = cs.filter(x => x !== ref);
+  const ejes = [...EJES, EJE.lccG].filter(e => cs.some(x => Object.values(x.resp).some(r => r[e.id] != null)));
   const casos = [...new Set(cs.flatMap(x => Object.keys(x.resp)))];
   const filas = [];
   ejes.forEach(e => {
@@ -3025,12 +3237,12 @@ $('btnCompCsv').onclick = () => { if (!C().comp.length) return; const R = calcul
 /* demostración: 8 caras sintéticas, referencia calculada a partir de los parámetros y tres evaluadores ficticios */
 $('btnConcDemo').onclick = async () => {
   const pars = [[3.6, 1.6, -0.8], [4.4, 1.5, 0.6], [5.2, 1.4, -0.4], [6.0, 1.2, 0.9], [6.8, 1.3, -1], [7.6, 1.15, 0.4], [8.4, 1.05, -0.2], [5.6, 1.7, 1.1]];
-  const set = {formato: 'labia-set/1', id: 'demo-sintetico', nombre: t('Demostración: caras sintéticas'), autor: t('Referencia (parámetros)'), ejes: ['volS', 'volI', 'com'], casos: []}, ref = {};
+  const set = {formato: 'labia-set/1', id: 'demo-sintetico', nombre: t('Demostración: caras sintéticas'), autor: t('Referencia (parámetros)'), ejes: ['lfs', 'volS', 'volI', 'com'], casos: []}, ref = {};
   for (let i = 0; i < pars.length; i++) {
     const [u, r, cm] = pars[i], c = caraSintetica({uvh: u, ratio: r, comis: cm}), id = 'c' + (i + 1);
     set.casos.push({id, img: await recorte(svgUrl(c.svg), 230, 560, 440, 330, 440, 0.85)});
-    const g = x => String(x < 4.2 ? 0 : x < 5.4 ? 1 : x < 6.6 ? 2 : x < 7.8 ? 3 : 4);
-    ref[id] = {volS: g(u), volI: g(u * r * 0.8), com: medidas(c.puntos, {tipo: 'no'}).M.jeong.tipo};
+    const g = x => String(x < 4.2 ? 1 : x < 5.4 ? 2 : x < 6.6 ? 3 : x < 7.8 ? 4 : 5);
+    ref[id] = {lfs: g((u + u * r * 0.8) / 2), volS: g(u), volI: g(u * r * 0.8), com: medidas(c.puntos, {tipo: 'no'}).M.jeong.tipo};
   }
   const desvio = (sem, p) => Object.fromEntries(Object.entries(ref).map(([id, r], i) => [id, Object.fromEntries(Object.entries(r).map(([k, x], j) => { const ops = EJE[k].ops.map(o => o[0]), h = (i * 7 + j * 3 + sem) % 10; if (h >= p) return [k, x]; const ix = ops.indexOf(x), nx = ix + (h % 2 ? 1 : -1); return [k, ops[Math.min(ops.length - 1, Math.max(0, nx))]]; }))]));
   C().set = set; C().ref = ref; C().comp = [{formato: 'labia-resp/1', set: set.id, evaluador: set.autor, ref: true, resp: ref}, {formato: 'labia-resp/1', set: set.id, evaluador: t('Evaluadora A'), resp: desvio(1, 1)}, {formato: 'labia-resp/1', set: set.id, evaluador: t('Evaluador B'), resp: desvio(4, 2)}, {formato: 'labia-resp/1', set: set.id, evaluador: t('Evaluadora C'), resp: desvio(8, 3)}];
@@ -3039,15 +3251,16 @@ $('btnConcDemo').onclick = async () => {
 
 /* ── 7 · evidencia ── */
 function pintaEv() {
-  const filas = [...EJES.filter((e, i, a) => a.findIndex(x => x.ref === e.ref) === i).map(e => [e.ref, EJES.filter(x => x.ref === e.ref).map(x => L(x.n)).join(' · ')]), ['mlfas', t('Volumen labial (escala alternativa)')], ['heid', t('Proporción superior:inferior')], ['eye22', t('Proporción superior:inferior')], ['popenko', t('Proporción superior:inferior')], ['faceq', t('Satisfacción del paciente')], ['rufer', t('Calibración por iris')], ['mp', t('Detección automática de puntos')], ['landis', t('Interpretación de kappa')]];
+  const filas = [...EJES.filter((e, i, a) => a.findIndex(x => x.ref === e.ref) === i).map(e => [e.ref, EJES.filter(x => x.ref === e.ref).map(x => L(x.n)).join(' · ')]), ['muller', t('Cortes de volumen de la LCC (LFS 1–5)')], ['mlfas', t('Volumen labial (escala alternativa)')], ['heid', t('Proporción superior:inferior')], ['eye22', t('Proporción superior:inferior')], ['popenko', t('Proporción superior:inferior')], ['faceq', t('Satisfacción del paciente')], ['rufer', t('Calibración por iris')], ['mp', t('Detección automática de puntos')], ['landis', t('Interpretación de kappa')]];
   $('tablaEv').innerHTML = `<table><thead><tr><th>${esc(t('Qué clasifica o mide'))}</th><th>${esc(t('Evidencia'))}</th><th>${esc(t('Resumen'))}</th><th>${esc(t('Fuente'))}</th></tr></thead><tbody>${filas.map(([k, q]) => { const r = REFS[k]; return `<tr><td>${esc(q)}</td><td><span class="fa-chip ql-nv-${r.nivel}">${esc(t(NIVEL[r.nivel]))}</span></td><td>${esc(L(r.ev))}</td><td><small>${esc(r.c.split('.')[0])}…</small> ${r.doi ? `<a href="https://doi.org/${r.doi}" target="_blank" rel="noopener">DOI</a>` : `<a href="${r.url}" target="_blank" rel="noopener">arXiv</a>`}</td></tr>`; }).join('')}</tbody></table>`;
-  $('evVasc').innerHTML = ['cot20', 'trz26'].map(k => `<p>${esc(L(REFS[k].ev))} <a href="https://doi.org/${REFS[k].doi}" target="_blank" rel="noopener">doi:${REFS[k].doi}</a></p>`).join('') + `<p class="help">${esc(t('Son medias de población: la anatomía de cada paciente varía. LabIA no indica técnicas, productos ni volúmenes.'))}</p>`;
+  $('evVasc').innerHTML = ['cot20', 'trz26'].map(k => `<p>${esc(L(REFS[k].ev))} <a href="https://doi.org/${REFS[k].doi}" target="_blank" rel="noopener">doi:${REFS[k].doi}</a></p>`).join('') + `<p class="help">${esc(t('Son medias de población: la anatomía de cada paciente varía. LabIA muestra la orientación general del marco LCC, sin volúmenes ni dosis.'))}</p>`;
   $('listaRefs').innerHTML = Object.values(REFS).map(r => `<li>${esc(r.c)} ${r.doi ? `<a href="https://doi.org/${r.doi}" target="_blank" rel="noopener">https://doi.org/${esc(r.doi)}</a>` : `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.url)}</a>`}</li>`).join('');
 }
 
 /* ── arranque ── */
 (async () => {
   const p = await cargaEstado(); if (p) S = {...S, ...p, conc: {...S.conc, ...(p.conc || {})}};
+  S.visitas.forEach(migraV1);
   iniciaUI(); go(0);
 })();
 
